@@ -5,22 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Brasa Burger | Hamburguesas a la brasa en Hermosillo</title>
   <meta name="description" content="Hamburguesas artesanales a la brasa, armadas capa por capa. Demo de página web interactiva hecha por Alewox.">
-  <meta name="theme-color" content="#12100e">
+  <meta name="theme-color" content="#fff1d6">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,600..900,100;1,9..144,600..900,100&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="img/capa-pan-arriba.webp">
   <style>
     :root {
-      --bg: #12100e;
-      --surface: #1c1915;
-      --surface-2: #26211c;
-      --text: #f6eee4;
-      --muted: #bcae9e;
-      --line: rgba(246, 238, 228, .12);
-      --ember: #ff5a1f;
-      --ember-ink: #1a0b04;
-      --gold: #f2b33d;
+      /* diner de los 70: crema, cátsup, mostaza y café tostado */
+      --bg: #fff1d6;
+      --surface: #fffaf0;
+      --surface-2: #ffe7b8;
+      --text: #2b1608;
+      --muted: #7a5a43;
+      --line: rgba(43, 22, 8, .14);
+      --ember: #d8321f;
+      --ember-ink: #fff6e6;
+      --gold: #f2a900;
       --radius: 18px;
       --ease: cubic-bezier(.2, .7, .2, 1);
     }
@@ -30,36 +31,40 @@
     img { max-width: 100%; display: block; }
     a { color: inherit; }
     .wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
-    .display { font-family: 'Anton', Impact, sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: .01em; line-height: .95; }
-    .eyebrow { display: inline-block; font-size: .8rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+    .display { font-family: 'Fraunces', Georgia, serif; font-weight: 900; font-variation-settings: 'SOFT' 100, 'WONK' 1; letter-spacing: -.035em; line-height: .9; }
+    .eyebrow { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--ember); background: var(--surface-2); padding: 6px 12px; border-radius: 999px; }
 
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 24px; border-radius: 999px; border: 0; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; transition: transform .2s var(--ease), background-color .2s, color .2s; }
     .btn:active { transform: scale(.97); }
     .btn-ember { background: var(--ember); color: var(--ember-ink); }
-    .btn-ember:hover { background: #ff7440; }
+    .btn-ember:hover { background: #b3240f; }
     .btn-ghost { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1.5px var(--line); }
     .btn-ghost:hover { box-shadow: inset 0 0 0 1.5px var(--text); }
     .btn svg { width: 20px; height: 20px; flex-shrink: 0; }
     :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
     /* Aviso de demo */
-    .demo-bar { background: var(--gold); color: #241603; font-size: .85rem; font-weight: 700; text-align: center; padding: 8px 16px; }
+    .demo-bar { background: var(--text); color: var(--surface-2); font-size: .85rem; font-weight: 700; text-align: center; padding: 8px 16px; }
     .demo-bar a { text-decoration: underline; }
 
     /* Nav */
-    .nav { position: sticky; top: 0; z-index: 50; background: rgba(18, 16, 14, .82); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .nav { position: sticky; top: 0; z-index: 50; background: rgba(255, 241, 214, .86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
     .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-    .logo { font-family: 'Anton', Impact, sans-serif; font-size: 1.5rem; letter-spacing: .02em; text-decoration: none; }
+    .logo { font-family: 'Fraunces', Georgia, serif; font-weight: 900; font-style: italic; font-variation-settings: 'SOFT' 100; font-size: 1.7rem; letter-spacing: -.03em; text-decoration: none; color: var(--ember); }
+    .logo span { color: var(--gold); }
     .logo span { color: var(--ember); }
     .nav .btn { min-height: 44px; padding: 0 18px; }
 
     /* Hero: título + hamburguesa que se arma y desarma sola */
     .hero { position: relative; padding: 32px 0 56px; overflow: hidden; }
-    .hero::before { content: ""; position: absolute; right: -20%; top: 10%; width: 900px; max-width: 120vw; aspect-ratio: 1; background: radial-gradient(circle, rgba(255, 90, 31, .2), transparent 60%); pointer-events: none; }
+    .stage::before { content: ""; position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: min(620px, 96%); aspect-ratio: 1; border-radius: 50%; background: repeating-conic-gradient(from 0deg, #ffd66b 0 9deg, #ffc43a 9deg 18deg); pointer-events: none; z-index: -1; animation: rayos 70s linear infinite; }
+    @keyframes rayos { to { rotate: 360deg; } }
+    .stage::after { content: ""; position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: min(380px, 60%); aspect-ratio: 1; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 14px var(--ember); pointer-events: none; z-index: -1; }
+    .stage { z-index: 0; isolation: isolate; }
     .hero-grid { position: relative; display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: 24px; min-height: calc(100svh - 110px); }
-    .hero h1 { font-size: clamp(3rem, 7vw, 6.4rem); margin-top: 10px; }
-    .hero h1 em { font-style: normal; color: var(--ember); }
-    .hero p { max-width: 32ch; margin: 18px 0 28px; color: var(--muted); font-size: 1.1rem; }
+    .hero h1 { font-size: clamp(3.2rem, 7.4vw, 6.8rem); margin-top: 16px; }
+    .hero h1 em { font-style: italic; color: var(--ember); }
+    .hero p { max-width: 32ch; margin: 30px 0 28px; color: var(--muted); font-size: 1.1rem; }
     .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
     .stage { position: relative; display: flex; justify-content: center; align-items: center; }
     .burger { opacity: 0; transition: opacity .4s; position: relative; width: min(340px, calc(100% - 300px)); max-width: 64vw; flex-shrink: 0; }
@@ -67,7 +72,7 @@
     .capa { position: absolute; left: 50%; margin-left: calc(var(--w) / -2); width: var(--w); }
     .capa img { width: 100%; height: auto; pointer-events: none; user-select: none; -webkit-user-drag: none; }
     .etiqueta { position: absolute; left: calc(100% + 14px); top: 0; width: max-content; max-width: 132px; opacity: 0; pointer-events: none; padding-left: 12px; border-left: 2px solid var(--ember); }
-    .etiqueta strong { display: block; font-family: 'Anton', Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 1rem; letter-spacing: .03em; line-height: 1.1; }
+    .etiqueta strong { display: block; font-family: 'Fraunces', Georgia, serif; font-weight: 800; font-size: 1.1rem; line-height: 1.1; }
     .etiqueta span { display: block; color: var(--muted); font-size: .8rem; line-height: 1.3; }
     .etiqueta.izq { left: auto; right: calc(100% + 14px); text-align: right; padding-left: 0; padding-right: 12px; border-left: 0; border-right: 2px solid var(--ember); }
 
@@ -76,25 +81,28 @@
     .head { margin-bottom: 36px; }
     .head h2 { font-size: clamp(2.4rem, 9vw, 4.4rem); margin-top: 6px; }
     .cards { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+    .card { background: var(--surface); border: 2px solid var(--text); border-radius: 26px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 6px 6px 0 var(--text); transition: transform .25s var(--ease), box-shadow .25s; }
+    .card:hover { transform: translate(-3px, -3px) rotate(-.6deg); box-shadow: 9px 9px 0 var(--ember); }
     .card img { aspect-ratio: 1; width: 100%; object-fit: cover; }
     .card-body { padding: 18px 20px 22px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
     .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-    .card h3 { font-family: 'Anton', Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 1.45rem; letter-spacing: .02em; }
-    .precio { font-weight: 700; color: var(--gold); font-size: 1.15rem; white-space: nowrap; }
+    .card h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 900; font-variation-settings: 'SOFT' 100; font-size: 1.6rem; letter-spacing: -.02em; }
+    .precio { font-weight: 700; color: #fff; background: var(--ember); padding: 2px 12px; border-radius: 999px; font-size: 1.05rem; white-space: nowrap; }
     .card p { color: var(--muted); font-size: .95rem; }
 
     /* Visita */
     .visita-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-    .dato { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: flex; gap: 14px; }
+    .dato { background: var(--surface); border: 2px solid var(--text); border-radius: var(--radius); padding: 22px; display: flex; gap: 14px; }
     .dato svg { width: 26px; height: 26px; color: var(--ember); flex-shrink: 0; margin-top: 2px; }
     .dato strong { display: block; font-size: 1.05rem; }
     .dato span { color: var(--muted); }
 
     /* Cierre */
-    .cierre { text-align: center; padding: 96px 0 64px; background: linear-gradient(180deg, var(--bg), #1f130b); }
+    .cierre { text-align: center; padding: 96px 0 72px; background: var(--ember); color: var(--ember-ink); }
+    .cierre .btn-ember { background: var(--gold); color: var(--text); }
+    .cierre p { color: #ffd9c9 !important; }
     .cierre h2 { font-size: clamp(2.6rem, 11vw, 6rem); }
-    .cierre h2 em { font-style: normal; color: var(--ember); }
+    .cierre h2 em { font-style: italic; color: var(--gold); }
     .cierre p { color: var(--muted); max-width: 34ch; margin: 14px auto 26px; }
     footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: .9rem; }
     footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; }
@@ -128,7 +136,7 @@
 
   <header class="nav">
     <div class="wrap">
-      <a href="#" class="logo" aria-label="Brasa Burger, inicio">BRASA<span>.</span>BURGER</a>
+      <a href="#" class="logo" aria-label="Brasa Burger, inicio">Brasa<span>&middot;</span>Burger</a>
       <a href="#menu" class="btn btn-ember">Ver menú</a>
     </div>
   </header>
@@ -138,7 +146,7 @@
       <div class="wrap hero-grid">
         <div class="hero-texto">
           <span class="eyebrow">Hermosillo, Sonora</span>
-          <h1 class="display" id="titulo">Hecha a la <em>brasa</em>.<br>Capa por capa.</h1>
+          <h1 class="display" id="titulo">Hecha a la <em>brasa</em>,<br>capa por capa.</h1>
           <p>Carne sellada al carbón, pan brioche del día y nada de atajos. Así está hecha nuestra Brasa Clásica.</p>
           <div class="hero-ctas">
             <a href="#menu" class="btn btn-ember">Ver el menú</a>

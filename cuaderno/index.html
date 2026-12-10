@@ -152,9 +152,10 @@ const WHATS = '526624002958';
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const ANCHO_WEB = 390; // cada página web se muestra como en un celular
 
-// solo K-BAR es cliente real; las demás son muestras hechas por Alewox
+// K-BAR y Aprender jugando son clientes reales; las demás son muestras hechas por Alewox
 const PROYECTOS = [
   { nombre: 'K-BAR', giro: 'Eventos', real: true, url: 'https://alejandron.github.io/kbar-landing/', img: 'kbar.jpg' },
+  { nombre: 'Aprender jugando', giro: 'Educación', real: true, url: '../aprender-jugando/', img: 'aprender.jpg' },
   { nombre: 'Brasa Burger', giro: 'Restaurante', url: '../muestra-hamburguesa/', img: 'brasa.jpg' },
   { nombre: 'Duna Runner', giro: 'Tienda 3D', url: '../muestra-tenis/', img: 'duna.jpg' },
   { nombre: 'Taquería La Brasa', giro: 'Restaurante', url: '../taqueria/', img: 'taqueria.jpg' },

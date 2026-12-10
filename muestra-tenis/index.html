@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#f4ede3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Archivo+Black&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
   <link rel="preload" as="fetch" href="modelo/tenis.glb" crossorigin>
   <script>
     // Modo vitrina para vistas previas: solo el tenis, del lado derecho
@@ -32,7 +32,9 @@
     body { font-family: 'Archivo', system-ui, sans-serif; line-height: 1.55; color: var(--ink); background: var(--bg); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
     a { color: inherit; }
     .wrap { width: min(1160px, 100% - 32px); margin-inline: auto; }
-    .display { font-family: 'Archivo Black', 'Archivo', sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: -.02em; line-height: .92; }
+    /* deporte de desierto: letra ancha y redonda, en minúsculas, con sol de atardecer */
+    .display { font-family: 'Unbounded', 'Archivo', sans-serif; font-weight: 800; letter-spacing: -.05em; line-height: .95; }
+    .display em { font-style: normal; font-weight: 400; color: var(--terra); }
     .eyebrow { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--terra); }
     :focus-visible { outline: 2px solid var(--terra); outline-offset: 3px; }
 
@@ -49,7 +51,7 @@
 
     .nav { position: sticky; top: 0; z-index: 50; background: rgba(244, 237, 227, .85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
     .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-    .logo { font-family: 'Archivo Black', sans-serif; font-size: 1.25rem; letter-spacing: -.02em; text-decoration: none; }
+    .logo { font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: 1.15rem; letter-spacing: -.04em; text-decoration: none; }
     .logo span { color: var(--terra); }
     .nav .btn { min-height: 44px; padding: 0 20px; }
 
@@ -59,11 +61,13 @@
     .texto { position: relative; min-height: 360px; padding-top: 30px; }
     .paso { position: absolute; inset: 30px auto auto 0; max-width: 460px; opacity: 0; transform: translateY(16px); transition: opacity .2s, transform .2s; pointer-events: none; }
     .paso.activo { opacity: 1; transform: none; pointer-events: auto; transition: opacity .45s var(--ease) .2s, transform .45s var(--ease) .2s; }
-    .paso h1, .paso h2 { font-size: clamp(2.6rem, 6.2vw, 5.4rem); margin: 10px 0 16px; }
+    .paso h1, .paso h2 { font-size: clamp(2.4rem, 5.4vw, 4.8rem); margin: 14px 0 18px; }
     .paso p { color: var(--muted); font-size: 1.08rem; max-width: 34ch; }
     .paso .btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
     .visor { position: relative; height: min(72vh, 640px); }
-    .visor::before { content: ""; position: absolute; inset: 8% 6%; border-radius: 50%; background: radial-gradient(closest-side, var(--sand), transparent); }
+    .visor::before { content: ""; position: absolute; left: 50%; top: 50%; width: min(78%, 520px); aspect-ratio: 1; translate: -50% -54%; border-radius: 50%; background: linear-gradient(180deg, #f2a65a 0%, #e0703a 48%, #b8481a 100%); -webkit-mask: repeating-linear-gradient(180deg, #000 0 14px, transparent 14px 20px), linear-gradient(#000 0 52%, transparent 52%); -webkit-mask-composite: source-over; mask: linear-gradient(#000 0 52%, transparent 52%), repeating-linear-gradient(180deg, #000 0 14px, transparent 14px 20px); opacity: .9; }
+    .visor::after { content: "duna"; position: absolute; left: 50%; bottom: 6%; translate: -50% 0; font-family: 'Unbounded'; font-weight: 800; font-size: clamp(5rem, 14vw, 12rem); letter-spacing: -.07em; line-height: 1; color: transparent; -webkit-text-stroke: 1.5px rgba(27, 22, 18, .18); pointer-events: none; z-index: -1; }
+    .visor { z-index: 0; }
     model-viewer { position: relative; width: 100%; height: 100%; --poster-color: transparent; --progress-bar-color: var(--terra); }
     .cargando { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: .95rem; }
     .progreso { position: absolute; top: 0; left: 0; display: flex; gap: 8px; }
@@ -77,16 +81,19 @@
     .head { margin-bottom: 36px; }
     .head h2 { font-size: clamp(2.2rem, 7vw, 4rem); margin-top: 8px; }
     .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-    .item { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+    .grid { counter-reset: d; }
+    .item { background: var(--card); border: 1px solid var(--line); border-radius: 6px 40px 6px 6px; padding: 26px; position: relative; counter-increment: d; transition: transform .3s var(--ease); }
+    .item:hover { transform: translateY(-6px); }
+    .item::after { content: '0' counter(d); position: absolute; right: 22px; top: 18px; font-family: 'Unbounded'; font-weight: 400; font-size: .8rem; color: var(--terra); }
     .item svg { width: 28px; height: 28px; color: var(--terra); margin-bottom: 14px; }
-    .item h3 { font-size: 1.1rem; margin-bottom: 4px; }
+    .item h3 { font-family: 'Unbounded'; font-weight: 600; font-size: 1.05rem; letter-spacing: -.03em; margin-bottom: 6px; }
     .item p { color: var(--muted); font-size: .95rem; }
 
     /* Comprar */
-    .compra { background: var(--ink); color: var(--bg); border-radius: 28px; padding: clamp(28px, 6vw, 56px); display: grid; gap: 28px; grid-template-columns: 1.2fr 1fr; align-items: center; }
+    .compra { background: linear-gradient(140deg, #2a1810, #1b1612 60%); color: var(--bg); border-radius: 28px; padding: clamp(28px, 6vw, 56px); display: grid; gap: 28px; grid-template-columns: 1.2fr 1fr; align-items: center; }
     .compra .eyebrow { color: #f0a77f; }
     .compra h2 { font-size: clamp(2.2rem, 7vw, 4rem); margin: 8px 0 12px; }
-    .precio { font-family: 'Archivo Black', sans-serif; font-size: clamp(2rem, 6vw, 3rem); }
+    .precio { font-family: 'Unbounded', sans-serif; font-weight: 800; letter-spacing: -.05em; font-size: clamp(2rem, 6vw, 3rem); }
     .precio small { font-family: 'Archivo', sans-serif; font-size: 1rem; font-weight: 500; opacity: .7; }
     .tallas-label { font-weight: 700; margin-bottom: 10px; display: block; }
     .tallas { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; border: 0; }
@@ -130,7 +137,7 @@
 
   <header class="nav">
     <div class="wrap">
-      <a href="#" class="logo" aria-label="Duna Runner, inicio">DUNA<span>/</span>RUNNER</a>
+      <a href="#" class="logo" aria-label="Duna Runner, inicio">duna<span>/</span>runner</a>
       <a href="#comprar" class="btn btn-terra">Comprar</a>
     </div>
   </header>
@@ -141,7 +148,7 @@
         <div class="texto">
           <div class="paso activo" data-paso="0">
             <span class="eyebrow">Nuevo · Hecho para Sonora</span>
-            <h1 class="display">Corre el desierto.</h1>
+            <h1 class="display">Corre el <em>desierto</em>.</h1>
             <p>Ligero, fresco y con agarre para cualquier terreno. Míralo por todos lados.</p>
             <div class="btns">
               <a href="#comprar" class="btn btn-terra">Lo quiero · $1,899</a>
@@ -149,7 +156,7 @@
           </div>
           <div class="paso" data-paso="1">
             <span class="eyebrow">01 · Malla tejida</span>
-            <h2 class="display">Respira a 45°C.</h2>
+            <h2 class="display">Respira a <em>45°C</em>.</h2>
             <p>Su tejido abierto deja pasar el aire para que tu pie no se cocine en pleno verano.</p>
           </div>
           <div class="paso" data-paso="2">
@@ -185,7 +192,7 @@
       <div class="wrap">
         <div class="head">
           <span class="eyebrow">Detalles</span>
-          <h2 class="display">Pensado para el calor</h2>
+          <h2 class="display">Pensado para el <em>calor</em></h2>
         </div>
         <div class="grid">
           <div class="item">

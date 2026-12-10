@@ -7,210 +7,209 @@
   <meta name="description" content="Taquería La Brasa: tacos al pastor, suadero y campechanos hechos al momento. Pide por WhatsApp o visítanos.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --red: #d7261e;
-      --green: #1f7a3a;
-      --yellow: #ffc83d;
-      --ink: #1b1410;
-      --paper: #fff6e6;
-      --muted: #6e5e50;
-      --card: #ffffff;
-      --radius: 16px;
-    }
+    /* La Brasa: rótulo pintado a mano de taquería de esquina. Verde botella, rosa mexicano, amarillo y crema */
+    :root { --verde: #0d3a2b; --verde-2: #15513c; --rosa: #ff3f80; --amarillo: #ffcc33; --naranja: #ff7a1a; --crema: #fbf0d9; --tinta: #1c120c; --cafe: #6b4f3a; }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body { font-family: 'Work Sans', system-ui, sans-serif; color: var(--ink); background: var(--paper); line-height: 1.6; overflow-x: hidden; }
-    h1, h2, h3, .logo { font-family: 'Anton', Impact, sans-serif; font-weight: 400; letter-spacing: .02em; line-height: 1.05; text-transform: uppercase; }
+    body { font-family: 'Rubik', system-ui, sans-serif; color: var(--tinta); background: var(--crema); line-height: 1.55; overflow-x: hidden; }
     a { color: inherit; text-decoration: none; }
-    .container { width: min(1120px, 100% - 32px); margin-inline: auto; }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .caja { width: min(1180px, 100% - 40px); margin-inline: auto; }
+    .rotulo { font-family: 'Shrikhand', cursive; font-weight: 400; line-height: .95; letter-spacing: .005em; }
+    /* letras con sombra de rótulo: capa amarilla y capa oscura */
+    .relieve { text-shadow: 3px 3px 0 var(--amarillo), 6px 6px 0 var(--tinta); }
 
-    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 26px; border-radius: 999px; font-weight: 700; border: 3px solid var(--ink); transition: transform .15s, box-shadow .15s; }
-    .btn:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink); }
-    .btn-red { background: var(--red); color: #fff; }
-    .btn-yellow { background: var(--yellow); color: var(--ink); }
+    /* papel picado colgado */
+    .picado { display: flex; height: 64px; position: relative; z-index: 2; }
+    .picado::before { content: ""; position: absolute; top: 4px; left: 0; right: 0; height: 2px; background: rgba(0, 0, 0, .35); }
+    .picado span { flex: 1; margin: 4px 3px 0; clip-path: polygon(0 0, 100% 0, 100% 78%, 90% 100%, 80% 78%, 70% 100%, 60% 78%, 50% 100%, 40% 78%, 30% 100%, 20% 78%, 10% 100%, 0 78%); -webkit-mask: radial-gradient(circle at 50% 42%, transparent 7px, #000 7.5px) , radial-gradient(circle at 25% 30%, transparent 4px, #000 4.5px); -webkit-mask-composite: source-in; mask-composite: intersect; transform-origin: top center; animation: ondea 3.6s ease-in-out infinite; }
+    .picado span:nth-child(4n+1) { background: var(--rosa); }
+    .picado span:nth-child(4n+2) { background: var(--amarillo); animation-delay: -.8s; }
+    .picado span:nth-child(4n+3) { background: var(--naranja); animation-delay: -1.6s; }
+    .picado span:nth-child(4n) { background: #36c0a0; animation-delay: -2.4s; }
+    @keyframes ondea { 50% { transform: rotate(2.5deg) translateY(2px); } }
 
-    /* Papel picado */
-    .picado { height: 26px; background:
-      linear-gradient(135deg, transparent 50%, var(--paper) 50%) 0 0 / 26px 26px,
-      linear-gradient(225deg, transparent 50%, var(--paper) 50%) 0 0 / 26px 26px,
-      repeating-linear-gradient(90deg, var(--red) 0 120px, var(--green) 120px 240px, var(--yellow) 240px 360px); }
+    nav { position: sticky; top: 0; z-index: 50; background: var(--verde); color: var(--crema); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+    .logo { font-family: 'Shrikhand'; font-size: 1.9rem; color: var(--amarillo); text-shadow: 2px 2px 0 var(--rosa); }
+    .nav-links { display: flex; gap: 26px; list-style: none; font-weight: 700; font-size: .95rem; }
+    .nav-links a:hover { color: var(--amarillo); }
+    .menu-toggle { display: none; background: none; border: 2px solid var(--crema); color: var(--crema); font: 700 .85rem 'Rubik'; padding: 6px 12px; border-radius: 8px; cursor: pointer; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 14px; font-weight: 900; font-size: 1rem; border: 3px solid var(--tinta); box-shadow: 4px 4px 0 var(--tinta); transition: transform .15s, box-shadow .15s; }
+    .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--tinta); }
+    .btn-rosa { background: var(--rosa); color: #fff; }
+    .btn-amarillo { background: var(--amarillo); color: var(--tinta); }
+    .btn svg { width: 20px; height: 20px; }
 
-    nav { position: sticky; top: 0; z-index: 50; background: var(--ink); color: #fff; }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
-    .logo { font-size: 1.7rem; color: var(--yellow); }
-    .logo span { color: #fff; }
-    .nav-links { display: flex; gap: 28px; list-style: none; font-weight: 500; }
-    .nav-links a:hover { color: var(--yellow); }
-    .menu-toggle { display: none; background: none; border: none; color: #fff; font-size: 1.8rem; cursor: pointer; }
-
-    .hero { background: var(--ink); color: #fff; padding: 64px 0 90px; position: relative; overflow: hidden; }
-    .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: center; }
-    .tag { display: inline-block; background: var(--green); color: #fff; padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: .85rem; margin-bottom: 18px; }
-    .hero h1 { font-size: clamp(3rem, 8vw, 6rem); margin-bottom: 18px; }
-    .hero h1 em { font-style: normal; color: var(--yellow); }
-    .hero p { color: #e9dccb; font-size: 1.15rem; max-width: 480px; margin-bottom: 30px; }
+    .hero { background: var(--verde); color: var(--crema); padding: 10px 0 110px; position: relative; overflow: hidden; }
+    .hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(60% 70% at 78% 50%, rgba(255, 122, 26, .28), transparent 70%); pointer-events: none; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 30px; align-items: center; position: relative; z-index: 1; margin-top: 40px; }
+    .sello-dia { display: inline-flex; gap: 10px; align-items: center; background: var(--crema); color: var(--verde); padding: 8px 16px 8px 10px; border-radius: 999px; font-weight: 700; font-size: .9rem; transform: rotate(-2deg); }
+    .sello-dia i { width: 10px; height: 10px; border-radius: 50%; background: #2fd36b; box-shadow: 0 0 0 4px rgba(47, 211, 107, .25); }
+    .hero h1 { font-size: clamp(3.4rem, 8.4vw, 7.4rem); margin: 26px 0 26px; color: var(--crema); }
+    .hero h1 .rosa { color: var(--rosa); display: inline-block; transform: rotate(-3deg); }
+    .hero p { font-size: 1.15rem; max-width: 470px; color: #d8e6dc; margin-bottom: 32px; }
     .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
-    .hero-cta .btn { border-color: #fff; }
-    .hero-cta .btn:hover { box-shadow: 4px 4px 0 #fff; }
-    .hours-pill { margin-top: 28px; display: inline-flex; gap: 10px; align-items: center; color: #e9dccb; font-size: .95rem; }
-    .dot { width: 10px; height: 10px; border-radius: 50%; background: #3ddc6b; box-shadow: 0 0 0 4px rgba(61, 220, 107, .25); }
-    .trompo { position: relative; aspect-ratio: 1; display: grid; place-items: center; }
-    .trompo .circle { width: 88%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ff7a3d, var(--red) 60%, #8f150f); display: grid; place-items: center; box-shadow: 0 0 0 14px rgba(255, 200, 61, .15), 0 30px 60px rgba(0,0,0,.45); }
-    .trompo .circle { overflow: hidden; border: 6px solid var(--yellow); }
-    .trompo .circle img { width: 100%; height: 100%; object-fit: cover; animation: breathe 8s ease-in-out infinite; }
-    @keyframes breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+    .plato { position: relative; aspect-ratio: 1; max-width: 520px; justify-self: center; width: 100%; }
+    .plato .circulo { position: absolute; inset: 6%; border-radius: 50%; overflow: hidden; border: 10px solid var(--crema); box-shadow: 0 0 0 10px var(--rosa), 0 40px 80px rgba(0, 0, 0, .5); }
+    .plato .circulo img { animation: gira-lento 60s linear infinite; }
+    @keyframes gira-lento { to { transform: rotate(360deg) scale(1.05); } }
+    .estrella { position: absolute; display: grid; place-items: center; text-align: center; font-family: 'Shrikhand'; color: var(--tinta); }
+    .e1 { width: 150px; height: 150px; right: -10px; top: 0; background: var(--amarillo); clip-path: polygon(50% 0, 61% 18%, 82% 8%, 80% 31%, 100% 38%, 86% 55%, 98% 74%, 76% 76%, 72% 98%, 54% 86%, 36% 100%, 30% 78%, 8% 80%, 16% 60%, 0 44%, 20% 34%, 16% 12%, 38% 18%); font-size: 1.05rem; line-height: 1; transform: rotate(10deg); animation: late 2.4s ease-in-out infinite; }
+    .e2 { left: -8px; bottom: 30px; background: var(--crema); padding: 12px 18px; border-radius: 12px; border: 3px solid var(--tinta); transform: rotate(-7deg); font-size: 1.1rem; box-shadow: 4px 4px 0 var(--tinta); }
+    @keyframes late { 50% { transform: rotate(16deg) scale(1.06); } }
 
-    /* Fotos */
-    .photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .photo { position: relative; border-radius: 20px; overflow: hidden; border: 3px solid var(--ink); aspect-ratio: 4 / 3; margin: 0; }
-    .photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s; }
-    .photo:hover img { transform: scale(1.06); }
-    .photo figcaption { position: absolute; left: 12px; bottom: 12px; background: var(--yellow); color: var(--ink); font-family: 'Anton'; text-transform: uppercase; padding: 6px 12px; border-radius: 8px; border: 2px solid var(--ink); }
-    .sticker { position: absolute; background: var(--yellow); color: var(--ink); font-family: 'Anton'; text-transform: uppercase; padding: 10px 16px; border-radius: 12px; border: 3px solid var(--ink); transform: rotate(-8deg); font-size: 1.1rem; }
-    .s1 { top: 6%; left: -2%; } .s2 { bottom: 2%; right: -2%; transform: rotate(6deg); background: #fff; }
-    @keyframes wobble { 0%,100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+    section { padding: 100px 0; }
+    .head { text-align: center; margin: 0 auto 54px; max-width: 700px; }
+    .head h2 { font-size: clamp(2.6rem, 6vw, 4.6rem); color: var(--verde); }
+    .head p { color: var(--cafe); margin-top: 14px; font-size: 1.08rem; }
 
-    section { padding: 90px 0; }
-    .head { text-align: center; max-width: 620px; margin: 0 auto 48px; }
-    .head h2 { font-size: clamp(2.2rem, 5vw, 3.4rem); }
-    .head h2 em { font-style: normal; color: var(--red); }
-    .head p { color: var(--muted); margin-top: 8px; }
+    /* menú como pizarrón pintado */
+    .tablero { background: var(--verde); color: var(--crema); border-radius: 28px; padding: 44px; border: 6px solid var(--tinta); box-shadow: 12px 12px 0 var(--rosa); display: grid; grid-template-columns: 1fr 1fr; gap: 6px 54px; position: relative; }
+    .tablero::before { content: "Menú del día"; position: absolute; top: -22px; left: 50%; transform: translateX(-50%) rotate(-2deg); background: var(--amarillo); color: var(--tinta); font-family: 'Shrikhand'; font-size: 1.3rem; padding: 6px 22px; border-radius: 10px; border: 3px solid var(--tinta); white-space: nowrap; }
+    .item { display: grid; grid-template-columns: 64px 1fr auto; gap: 16px; align-items: center; padding: 16px 0; border-bottom: 2px dashed rgba(251, 240, 217, .25); }
+    .item img { width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--amarillo); }
+    .item h3 { font-family: 'Shrikhand'; font-weight: 400; font-size: 1.45rem; color: var(--amarillo); line-height: 1.1; }
+    .item p { color: #bcd2c4; font-size: .92rem; }
+    .precio { width: 62px; height: 62px; border-radius: 50%; background: var(--rosa); color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 1.15rem; transform: rotate(-8deg); border: 3px solid var(--crema); }
+    .menu-note { text-align: center; color: var(--cafe); margin-top: 34px; font-weight: 500; }
 
-    /* Menú */
-    .menu { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 40px; }
-    .item { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: baseline; padding: 16px 0; border-bottom: 2px dashed #e3cfb5; }
-    .item .thumb { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; align-self: center; border: 3px solid var(--ink); }
-    .item h3 { font-size: 1.3rem; }
-    .item p { color: var(--muted); font-size: .92rem; }
-    .item .price { font-family: 'Anton'; font-size: 1.4rem; color: var(--red); }
-    .menu-note { text-align: center; color: var(--muted); margin-top: 28px; font-size: .9rem; }
+    .especial { background: var(--rosa); color: #fff; position: relative; overflow: hidden; }
+    .especial::before { content: "2x1 2x1 2x1 2x1 2x1 2x1 2x1 2x1"; position: absolute; left: -2%; top: 50%; transform: translateY(-50%) rotate(-6deg); font-family: 'Shrikhand'; font-size: 13rem; color: rgba(255, 255, 255, .08); white-space: nowrap; line-height: 1; pointer-events: none; }
+    .especial-box { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; position: relative; }
+    .especial h2 { font-size: clamp(2.8rem, 6.4vw, 5.2rem); margin-bottom: 18px; text-shadow: 4px 4px 0 var(--tinta); }
+    .especial p { font-size: 1.15rem; margin-bottom: 28px; max-width: 44ch; }
+    .boleto { background: var(--crema); color: var(--tinta); border-radius: 18px; padding: 34px 34px 30px; transform: rotate(2.5deg); border: 4px solid var(--tinta); box-shadow: 10px 10px 0 var(--tinta); position: relative; -webkit-mask: radial-gradient(circle 16px at 0 60%, transparent 98%, #000) , radial-gradient(circle 16px at 100% 60%, transparent 98%, #000); -webkit-mask-composite: source-in; mask-composite: intersect; }
+    .boleto small { font-weight: 900; letter-spacing: .14em; text-transform: uppercase; color: var(--rosa); }
+    .boleto .grande { font-family: 'Shrikhand'; font-size: 4.2rem; color: var(--verde); line-height: 1; margin: 6px 0 16px; }
+    .boleto ul { list-style: none; border-top: 2px dashed #d8c7a8; padding-top: 14px; }
+    .boleto li { padding: 6px 0 6px 26px; position: relative; font-weight: 500; }
+    .boleto li::before { content: ""; position: absolute; left: 0; top: 13px; width: 12px; height: 12px; border-radius: 50%; background: var(--amarillo); border: 2px solid var(--tinta); }
 
-    /* Especial */
-    .special { background: var(--red); color: #fff; }
-    .special-box { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
-    .special h2 { font-size: clamp(2.4rem, 6vw, 4rem); margin-bottom: 14px; }
-    .special p { font-size: 1.1rem; opacity: .95; margin-bottom: 24px; }
-    .combo { background: var(--paper); color: var(--ink); border-radius: 24px; padding: 32px; border: 4px solid var(--ink); box-shadow: 10px 10px 0 var(--ink); transform: rotate(1.5deg); }
-    .combo .price { font-family: 'Anton'; font-size: 3.4rem; color: var(--red); line-height: 1; }
-    .combo ul { list-style: none; margin: 16px 0 0; }
-    .combo li { padding: 6px 0; font-weight: 500; }
-    .combo li::before { content: "🌮"; margin-right: 10px; }
+    .fotos { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 18px; }
+    .foto { position: relative; border-radius: 22px; overflow: hidden; border: 4px solid var(--tinta); aspect-ratio: 4 / 5; }
+    .foto:first-child { aspect-ratio: auto; }
+    .foto img { transition: transform .7s; }
+    .foto:hover img { transform: scale(1.07) rotate(1deg); }
+    .foto span { position: absolute; left: 14px; bottom: 14px; background: var(--amarillo); font-family: 'Shrikhand'; font-size: 1.2rem; padding: 4px 14px; border-radius: 10px; border: 3px solid var(--tinta); transform: rotate(-3deg); }
 
-    /* Por qué */
-    .why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
-    .why .card { background: var(--card); border: 3px solid var(--ink); border-radius: var(--radius); padding: 28px; }
-    .why .card { padding: 0; overflow: hidden; }
-    .why .pic { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-bottom: 3px solid var(--ink); transition: transform .6s; }
-    .why .card:hover .pic { transform: scale(1.05); }
-    .why .txt { padding: 22px 24px 26px; position: relative; background: var(--card); }
-    .why h3 { font-size: 1.4rem; margin-bottom: 6px; }
-    .why p { color: var(--muted); }
+    .por-que { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+    .tarjeta { background: #fff; border: 4px solid var(--tinta); border-radius: 24px; overflow: hidden; box-shadow: 8px 8px 0 var(--verde); transition: transform .2s; }
+    .tarjeta:nth-child(2) { box-shadow: 8px 8px 0 var(--rosa); transform: translateY(24px); }
+    .tarjeta:nth-child(3) { box-shadow: 8px 8px 0 var(--naranja); }
+    .tarjeta img { aspect-ratio: 4 / 3; border-bottom: 4px solid var(--tinta); }
+    .tarjeta div { padding: 22px 24px 26px; }
+    .tarjeta h3 { font-family: 'Shrikhand'; font-weight: 400; font-size: 1.7rem; color: var(--verde); margin-bottom: 6px; }
+    .tarjeta p { color: var(--cafe); }
 
-    /* Visítanos */
-    .visit { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-    .panel { background: var(--card); border-radius: 24px; padding: 32px; border: 3px solid var(--ink); }
-    .panel h3 { font-size: 1.6rem; margin-bottom: 14px; }
-    .hours { list-style: none; }
-    .hours li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee2d0; }
-    .hours li strong { font-weight: 700; }
-    .map { background: repeating-linear-gradient(45deg, #f3e6d1 0 14px, #efdfc5 14px 28px); border-radius: 16px; min-height: 180px; display: grid; place-items: center; text-align: center; color: var(--muted); margin-top: 16px; font-weight: 500; padding: 16px; }
-    .contact-list { list-style: none; display: grid; gap: 10px; margin-bottom: 22px; font-weight: 500; }
+    .visita { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .panel { background: #fff; border-radius: 26px; padding: 34px; border: 4px solid var(--tinta); }
+    .panel.verde { background: var(--verde); color: var(--crema); }
+    .panel h3 { font-family: 'Shrikhand'; font-weight: 400; font-size: 2rem; margin-bottom: 16px; color: var(--rosa); }
+    .horas { list-style: none; }
+    .horas li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 2px dashed #ecdcc0; }
+    .mapa { margin-top: 18px; border-radius: 16px; min-height: 160px; display: grid; place-items: center; text-align: center; background: repeating-linear-gradient(45deg, #f4e6c8 0 14px, #efdcb8 14px 28px); color: var(--cafe); font-weight: 700; padding: 16px; }
+    .contacto { list-style: none; display: grid; gap: 12px; margin-bottom: 26px; font-size: 1.05rem; }
+    .contacto b { color: var(--amarillo); }
 
-    footer { background: var(--ink); color: #cdbfae; text-align: center; padding: 36px 0; font-size: .9rem; }
-    footer .logo { font-size: 2rem; display: inline-block; margin-bottom: 6px; }
+    footer { background: var(--tinta); color: #cbbfae; text-align: center; padding: 50px 0 40px; }
+    footer .logo { font-size: 3rem; display: inline-block; }
+    footer p { margin-top: 8px; }
 
-    .wa { position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 60; background: #25d366; color: #fff; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; font-size: 1.7rem; border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+    .wa { position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 60; width: 62px; height: 62px; border-radius: 50%; background: #25d366; display: grid; place-items: center; border: 3px solid var(--tinta); box-shadow: 4px 4px 0 var(--tinta); }
+    .wa svg { width: 28px; height: 28px; }
 
-    .btn:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 3px; }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
 
     @media (max-width: 900px) {
-      .hero-grid, .special-box, .visit { grid-template-columns: 1fr; }
-      .trompo { max-width: 380px; margin: 0 auto; }
-      .menu { grid-template-columns: 1fr; }
-      .photos { grid-template-columns: 1fr; }
-      .why { grid-template-columns: 1fr; }
-      .combo { transform: none; }
+      .hero-grid, .especial-box, .visita { grid-template-columns: 1fr; }
+      .plato { max-width: 380px; }
+      .tablero { grid-template-columns: 1fr; padding: 40px 22px 26px; }
+      .fotos, .por-que { grid-template-columns: 1fr; }
+      .foto:first-child { aspect-ratio: 4 / 3; }
+      .tarjeta:nth-child(2) { transform: none; }
+      .boleto { transform: none; }
     }
     @media (max-width: 720px) {
       .menu-toggle { display: block; }
-      .nav-links { position: absolute; top: 68px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--ink); padding: 8px 16px 18px; display: none; }
+      .nav-links { position: absolute; top: 70px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--verde); padding: 8px 20px 18px; display: none; }
       .nav-links.open { display: flex; }
       .nav-links a { display: block; padding: 12px 0; }
       .nav-inner > .btn { display: none; }
-      section { padding: 64px 0; }
-      .panel, .combo { padding: 24px; }
-      .sticker { font-size: .9rem; padding: 8px 12px; }
+      section { padding: 72px 0; }
+      .e1 { width: 116px; height: 116px; font-size: .85rem; }
+      .especial::before { font-size: 7rem; }
+      .panel { padding: 26px; }
     }
   </style>
 </head>
 <body>
 
   <nav>
-    <div class="container nav-inner">
-      <a href="#" class="logo">La <span>Brasa</span></a>
+    <div class="caja nav-inner">
+      <a href="#" class="logo">La Brasa</a>
       <ul class="nav-links" id="navLinks">
         <li><a href="#menu">Menú</a></li>
-        <li><a href="#especial">Especial</a></li>
+        <li><a href="#especial">Martes 2x1</a></li>
         <li><a href="#nosotros">Nosotros</a></li>
         <li><a href="#visitanos">Visítanos</a></li>
       </ul>
-      <a href="#visitanos" class="btn btn-yellow">Pedir ahora</a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+      <a href="#visitanos" class="btn btn-amarillo">Pedir ahora</a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false">Menú</button>
     </div>
   </nav>
 
   <header class="hero">
-    <div class="container hero-grid">
+    <div class="picado" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="caja hero-grid">
       <div>
-        <span class="tag">🔥 Al carbón desde 2010</span>
-        <h1>Tacos que <em>saben</em> a barrio</h1>
-        <p>Pastor del trompo, suadero jugoso y tortillas hechas a mano. Ven a comer o pide para llevar por WhatsApp.</p>
+        <span class="sello-dia"><i></i>Abierto hoy de 6 p. m. a 1 a. m.</span>
+        <h1 class="rotulo">Tacos que saben a <span class="rosa relieve">barrio</span></h1>
+        <p>Pastor del trompo al carbón, suadero jugoso y tortillas hechas a mano desde 2010. Ven a comer o pide para llevar por WhatsApp.</p>
         <div class="hero-cta">
-          <a href="#menu" class="btn btn-red">Ver menú</a>
-          <a href="#visitanos" class="btn btn-yellow">📲 Pedir por WhatsApp</a>
+          <a href="#menu" class="btn btn-amarillo">Ver el menú</a>
+          <a href="#visitanos" class="btn btn-rosa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Pedir por WhatsApp</a>
         </div>
-        <div class="hours-pill"><span class="dot"></span> Abierto hoy de 6:00 p. m. a 1:00 a. m.</div>
       </div>
-      <div class="trompo">
-        <div class="circle"><img src="img/taco-hero.jpg" alt="Tacos al pastor con piña, cilantro y cebolla"></div>
-        <div class="sticker s1">¡Al pastor!</div>
-        <div class="sticker s2">Salsa de la casa 🌶️</div>
+      <div class="plato">
+        <div class="circulo"><img src="img/taco-hero.jpg" alt="Tacos al pastor con piña, cilantro y cebolla"></div>
+        <div class="estrella e1">¡Al<br>pastor!</div>
+        <div class="estrella e2">Salsa de la casa</div>
       </div>
     </div>
   </header>
-  <div class="picado" aria-hidden="true"></div>
 
   <section id="menu">
-    <div class="container">
+    <div class="caja">
       <div class="head">
-        <h2>Nuestro <em>menú</em></h2>
-        <p>Todo se prepara al momento. Precios por pieza.</p>
+        <h2 class="rotulo">Pa' que se te antoje</h2>
+        <p>Todo se prepara al momento. Precios por pieza, en pesos.</p>
       </div>
-      <div class="menu">
-        <div class="item"><img class="thumb" src="img/taco-hero.jpg" alt="" loading="lazy"><div><h3>Al pastor</h3><p>Con piña, cebolla y cilantro</p></div><span class="price">$18</span></div>
-        <div class="item"><img class="thumb" src="img/taco-suadero.jpg" alt="" loading="lazy"><div><h3>Suadero</h3><p>Suave, dorado en su jugo</p></div><span class="price">$20</span></div>
-        <div class="item"><img class="thumb" src="img/taco-campechano.jpg" alt="" loading="lazy"><div><h3>Campechano</h3><p>Suadero con longaniza</p></div><span class="price">$22</span></div>
-        <div class="item"><img class="thumb" src="img/taco-gringa.jpg" alt="" loading="lazy"><div><h3>Gringa</h3><p>Harina, pastor y queso fundido</p></div><span class="price">$45</span></div>
-        <div class="item"><img class="thumb" src="img/taco-quesadilla.jpg" alt="" loading="lazy"><div><h3>Quesadilla</h3><p>Con la carne que elijas</p></div><span class="price">$40</span></div>
-        <div class="item"><img class="thumb" src="img/taco-agua.jpg" alt="" loading="lazy"><div><h3>Aguas frescas</h3><p>Horchata, jamaica o tamarindo</p></div><span class="price">$25</span></div>
+      <div class="tablero">
+        <div class="item"><img src="img/taco-hero.jpg" alt="" loading="lazy"><div><h3>Al pastor</h3><p>Con piña, cebolla y cilantro</p></div><span class="precio">$18</span></div>
+        <div class="item"><img src="img/taco-suadero.jpg" alt="" loading="lazy"><div><h3>Suadero</h3><p>Suave, dorado en su jugo</p></div><span class="precio">$20</span></div>
+        <div class="item"><img src="img/taco-campechano.jpg" alt="" loading="lazy"><div><h3>Campechano</h3><p>Suadero con longaniza</p></div><span class="precio">$22</span></div>
+        <div class="item"><img src="img/taco-gringa.jpg" alt="" loading="lazy"><div><h3>Gringa</h3><p>Harina, pastor y queso fundido</p></div><span class="precio">$45</span></div>
+        <div class="item"><img src="img/taco-quesadilla.jpg" alt="" loading="lazy"><div><h3>Quesadilla</h3><p>Con la carne que elijas</p></div><span class="precio">$40</span></div>
+        <div class="item"><img src="img/taco-agua.jpg" alt="" loading="lazy"><div><h3>Aguas frescas</h3><p>Horchata, jamaica o tamarindo</p></div><span class="precio">$25</span></div>
       </div>
       <p class="menu-note">Salsas, limones y cebollitas asadas sin costo en todas las órdenes.</p>
     </div>
   </section>
 
-  <section id="especial" class="special">
-    <div class="container special-box">
+  <section id="especial" class="especial">
+    <div class="caja especial-box">
       <div>
-        <h2>Martes de 2×1 al pastor</h2>
-        <p>Todos los martes, pide tus tacos al pastor y llévate el doble. Válido en local y para llevar.</p>
-        <a href="#visitanos" class="btn btn-yellow">Quiero mis tacos</a>
+        <h2 class="rotulo">Martes de 2x1 al pastor</h2>
+        <p>Todos los martes pide tus tacos al pastor y llévate el doble. Válido en el local y para llevar.</p>
+        <a href="#visitanos" class="btn btn-amarillo">Quiero mis tacos</a>
       </div>
-      <div class="combo">
-        <strong>Combo familiar</strong>
-        <div class="price">$299</div>
+      <div class="boleto">
+        <small>Combo familiar</small>
+        <div class="grande">$299</div>
         <ul>
           <li>20 tacos surtidos</li>
           <li>Orden de cebollitas y nopales</li>
@@ -220,69 +219,68 @@
       </div>
     </div>
   </section>
-  <div class="picado" aria-hidden="true"></div>
 
   <section style="padding-bottom: 0;">
-    <div class="container photos">
-      <figure class="photo"><img src="img/taco-agua.jpg" alt="Aguas frescas de horchata, jamaica y tamarindo" loading="lazy"><figcaption>Aguas frescas</figcaption></figure>
-      <figure class="photo"><img src="img/taco-gringa.jpg" alt="Gringa de pastor con queso fundido" loading="lazy"><figcaption>Gringas</figcaption></figure>
-      <figure class="photo"><img src="img/taco-local.jpg" alt="Taquería por la noche" loading="lazy"><figcaption>Tu lugar</figcaption></figure>
+    <div class="caja fotos">
+      <figure class="foto"><img src="img/taco-local.jpg" alt="La taquería por la noche" loading="lazy"><span>Tu lugar</span></figure>
+      <figure class="foto"><img src="img/taco-gringa.jpg" alt="Gringa de pastor con queso fundido" loading="lazy"><span>Gringas</span></figure>
+      <figure class="foto"><img src="img/taco-agua.jpg" alt="Aguas frescas de horchata, jamaica y tamarindo" loading="lazy"><span>Aguas</span></figure>
     </div>
   </section>
 
   <section id="nosotros">
-    <div class="container">
+    <div class="caja">
       <div class="head">
-        <h2>¿Por qué <em>La Brasa</em>?</h2>
-        <p>Una taquería de familia donde el sabor es lo primero.</p>
+        <h2 class="rotulo">¿Por qué La Brasa?</h2>
+        <p>Una taquería de familia donde el sabor va primero.</p>
       </div>
-      <div class="why">
-        <div class="card"><img class="pic" src="img/taco-trompo.jpg" alt="Trompo al carbón" loading="lazy"><div class="txt"><h3>Al carbón</h3><p>Nuestro pastor se cocina lento en trompo con carbón de verdad.</p></div></div>
-        <div class="card"><img class="pic" src="img/taco-tortilla.jpg" alt="Tortillas hechas a mano" loading="lazy"><div class="txt"><h3>Tortilla a mano</h3><p>Maíz nixtamalizado, tortillas recién hechas en cada orden.</p></div></div>
-        <div class="card"><img class="pic" src="img/taco-salsas.jpg" alt="Salsas de la casa" loading="lazy"><div class="txt"><h3>Salsas propias</h3><p>Verde, roja y de habanero, preparadas cada día con receta de la casa.</p></div></div>
+      <div class="por-que">
+        <div class="tarjeta"><img src="img/taco-trompo.jpg" alt="Trompo al carbón" loading="lazy"><div><h3>Al carbón</h3><p>El pastor se cocina lento en trompo, con carbón de verdad.</p></div></div>
+        <div class="tarjeta"><img src="img/taco-tortilla.jpg" alt="Tortillas hechas a mano" loading="lazy"><div><h3>Tortilla a mano</h3><p>Maíz nixtamalizado, tortillas recién hechas en cada orden.</p></div></div>
+        <div class="tarjeta"><img src="img/taco-salsas.jpg" alt="Salsas de la casa" loading="lazy"><div><h3>Salsas propias</h3><p>Verde, roja y de habanero, hechas cada día con receta de la casa.</p></div></div>
       </div>
     </div>
   </section>
 
-  <section id="visitanos" style="padding-top: 0;">
-    <div class="container visit">
+  <section id="visitanos" style="padding-top: 40px;">
+    <div class="caja visita">
       <div class="panel">
         <h3>Horario</h3>
-        <ul class="hours">
-          <li><span>Lunes a jueves</span><strong>6:00 p. m. – 12:00 a. m.</strong></li>
-          <li><span>Viernes y sábado</span><strong>6:00 p. m. – 2:00 a. m.</strong></li>
-          <li><span>Domingo</span><strong>5:00 p. m. – 11:00 p. m.</strong></li>
+        <ul class="horas">
+          <li><span>Lunes a jueves</span><b>6 p. m. – 12 a. m.</b></li>
+          <li><span>Viernes y sábado</span><b>6 p. m. – 2 a. m.</b></li>
+          <li><span>Domingo</span><b>5 p. m. – 11 p. m.</b></li>
         </ul>
-        <div class="map">📍 Av. Principal #123, Col. Centro<br>(aquí va el mapa de Google)</div>
+        <div class="mapa">Av. Principal #123, Col. Centro<br>(aquí va el mapa de Google)</div>
       </div>
-      <div class="panel">
+      <div class="panel verde">
         <h3>Pide o reserva</h3>
-        <ul class="contact-list">
-          <li>📲 WhatsApp: (000) 000 0000</li>
-          <li>📞 Teléfono: (000) 000 0000</li>
-          <li>📸 @labrasa.tacos</li>
+        <ul class="contacto">
+          <li><b>WhatsApp</b> · (000) 000 0000</li>
+          <li><b>Teléfono</b> · (000) 000 0000</li>
+          <li><b>Instagram</b> · @labrasa.tacos</li>
         </ul>
-        <a href="#" class="btn btn-red">📲 Pedir por WhatsApp</a>
-        <p style="margin-top: 18px; color: var(--muted); font-size: .92rem;">Pedidos para eventos y fiestas: cotiza tu taquiza con 3 días de anticipación.</p>
+        <a href="#" class="btn btn-amarillo">Pedir por WhatsApp</a>
+        <p style="margin-top: 20px; color: #bcd2c4; font-size: .95rem;">¿Fiesta o evento? Cotiza tu taquiza con 3 días de anticipación.</p>
       </div>
     </div>
   </section>
 
   <footer>
-    <div class="container">
-      <a href="#" class="logo">La <span style="color:#fff">Brasa</span></a>
+    <div class="caja">
+      <a href="#" class="logo">La Brasa</a>
       <p>Tacos al carbón · Para comer aquí o llevar</p>
-      <p style="margin-top: 10px; opacity: .7;">Sitio de muestra · Datos ficticios</p>
+      <p style="margin-top: 10px; opacity: .6;">Sitio de muestra · Datos ficticios</p>
     </div>
   </footer>
 
-  <a href="#visitanos" class="wa" aria-label="Pedir por WhatsApp">💬</a>
+  <a href="#visitanos" class="wa" aria-label="Pedir por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></a>
 
   <script>
     const toggle = document.getElementById('menuToggle');
     const links = document.getElementById('navLinks');
-    toggle.addEventListener('click', () => links.classList.toggle('open'));
-    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+    toggle.addEventListener('click', () => toggle.setAttribute('aria-expanded', links.classList.toggle('open')));
+    links.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => links.classList.remove('open')));
   </script>
 </body>
 </html>

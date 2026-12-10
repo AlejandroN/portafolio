@@ -3,314 +3,324 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Taller Torque</title>
-  <meta name="description" content="Taller Mecánico Torque: afinación, frenos, suspensión y diagnóstico por computadora. Cotiza por WhatsApp.">
+  <title>Taller Torque · Mecánica automotriz</title>
+  <meta name="description" content="Taller Torque: diagnóstico por computadora, afinación, frenos y suspensión. Te explicamos qué tiene tu auto y cuánto cuesta antes de tocarlo.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg: #14171b;
-      --panel: #1d2127;
-      --panel-2: #252a31;
-      --line: #323843;
-      --text: #e8ebef;
-      --muted: #9aa3ae;
-      --accent: #ff8a1f;
-      --accent-dark: #e06f05;
-      --stripe: #ffc21a;
-    }
+    /* Taller Torque: ficha técnica. Gris concreto, negro, naranja de seguridad y letra de ingeniería */
+    :root { --concreto: #e7e5e0; --papel: #f3f2ee; --negro: #121212; --acero: #5c646b; --naranja: #ff4d00; --linea: rgba(18, 18, 18, .14); }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body { font-family: 'Barlow', system-ui, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; overflow-x: hidden; }
-    h1, h2, h3, .logo, .num { font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; line-height: 1; letter-spacing: .01em; }
+    body { font-family: 'Space Grotesk', system-ui, sans-serif; color: var(--negro); background: var(--concreto); line-height: 1.5; overflow-x: hidden; }
     a { color: inherit; text-decoration: none; }
-    .container { width: min(1140px, 100% - 32px); margin-inline: auto; }
-    .label { display: inline-flex; align-items: center; gap: 10px; color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: .16em; font-size: .8rem; }
-    .label::before { content: ""; width: 28px; height: 2px; background: var(--accent); }
+    img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    .caja { width: min(1280px, 100% - 40px); margin-inline: auto; }
+    .eti { font-family: 'JetBrains Mono', monospace; font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; color: var(--acero); }
+    .eti b { color: var(--naranja); font-weight: 700; }
 
-    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 26px; font-weight: 600; border-radius: 6px; text-transform: uppercase; letter-spacing: .06em; font-size: .92rem; transition: background .2s, transform .2s; }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-accent { background: var(--accent); color: #14171b; }
-    .btn-accent:hover { background: var(--accent-dark); }
-    .btn-line { border: 2px solid var(--text); }
-    .btn-line:hover { background: var(--text); color: var(--bg); }
+    /* aviso de arriba */
+    .estado { background: var(--negro); color: #cfd3d6; font-family: 'JetBrains Mono'; font-size: .72rem; letter-spacing: .05em; }
+    .estado .caja { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; }
+    .estado i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #3fdc7b; margin-right: 8px; animation: parpadea 1.6s infinite; }
+    @keyframes parpadea { 50% { opacity: .3; } }
 
-    .hazard { height: 10px; background: repeating-linear-gradient(-45deg, var(--stripe) 0 16px, #14171b 16px 32px); }
+    nav { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--concreto) 90%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--linea); }
+    .nav-in { display: flex; align-items: center; gap: 30px; height: 66px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.2rem; letter-spacing: -.02em; margin-right: auto; }
+    .logo svg { width: 28px; height: 28px; }
+    .nav-links { display: flex; gap: 26px; list-style: none; font-size: .95rem; font-weight: 500; }
+    .nav-links a:hover { color: var(--naranja); }
+    .btn { display: inline-flex; align-items: center; gap: 12px; padding: 15px 22px; font-weight: 700; font-size: .95rem; border: 1.5px solid var(--negro); transition: background .2s, color .2s; }
+    .btn::after { content: "\2192"; font-family: 'JetBrains Mono'; transition: transform .2s; }
+    .btn:hover::after { transform: translateX(4px); }
+    .btn-naranja { background: var(--naranja); color: #fff; border-color: var(--naranja); }
+    .btn-naranja:hover { background: var(--negro); border-color: var(--negro); }
+    .btn-linea:hover { background: var(--negro); color: var(--concreto); }
+    .menu-toggle { display: none; background: none; border: 1.5px solid var(--negro); font: 500 .8rem 'JetBrains Mono'; padding: 7px 12px; cursor: pointer; }
 
-    nav { position: sticky; top: 0; z-index: 50; background: rgba(20, 23, 27, .92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 70px; }
-    .logo { font-size: 1.9rem; font-weight: 800; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
-    .logo span { color: var(--accent); }
-    .nav-links { display: flex; gap: 30px; list-style: none; font-weight: 500; white-space: nowrap; }
-    .nav-links a:hover { color: var(--accent); }
-    .menu-toggle { display: none; background: none; border: none; color: var(--text); font-size: 1.8rem; cursor: pointer; }
+    /* portada con retícula */
+    .portada { position: relative; border-bottom: 1px solid var(--linea); background-image: linear-gradient(var(--linea) 1px, transparent 1px), linear-gradient(90deg, var(--linea) 1px, transparent 1px); background-size: 80px 80px; background-position: -1px -1px; }
+    .portada .caja { display: grid; grid-template-columns: 1.05fr 1fr; gap: 0; min-height: 640px; }
+    .p-texto { padding: 70px 48px 60px 0; display: flex; flex-direction: column; background: linear-gradient(90deg, var(--concreto) 85%, transparent); }
+    .p-texto h1 { font-size: clamp(3.2rem, 6.6vw, 6.4rem); font-weight: 700; line-height: .92; letter-spacing: -.055em; margin: 22px 0 26px; }
+    .p-texto h1 .punto { color: var(--naranja); }
+    .p-texto h1 .gris { color: var(--acero); font-weight: 400; }
+    .p-texto p { font-size: 1.12rem; max-width: 46ch; color: #3a3f44; }
+    .acciones { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
+    .cifras { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: auto; padding-top: 54px; }
+    .cifras div { border-top: 1.5px solid var(--negro); padding-top: 12px; padding-right: 14px; }
+    .cifras b { display: block; font-family: 'JetBrains Mono'; font-size: clamp(1.6rem, 2.8vw, 2.4rem); font-weight: 500; letter-spacing: -.04em; }
+    .cifras span { font-size: .85rem; color: var(--acero); }
+    .p-foto { position: relative; margin: 40px 0; }
+    .p-foto .marco { position: absolute; inset: 0; overflow: hidden; filter: saturate(.85) contrast(1.05); }
+    .p-foto .marco img { transform: scale(1.04); }
+    .esquina { position: absolute; width: 22px; height: 22px; border: 2px solid var(--naranja); z-index: 2; }
+    .esquina.a { top: -8px; left: -8px; border-right: 0; border-bottom: 0; } .esquina.b { top: -8px; right: -8px; border-left: 0; border-bottom: 0; }
+    .esquina.c { bottom: -8px; left: -8px; border-right: 0; border-top: 0; } .esquina.d { bottom: -8px; right: -8px; border-left: 0; border-top: 0; }
+    .ficha { position: absolute; z-index: 2; background: var(--papel); border: 1.5px solid var(--negro); font-family: 'JetBrains Mono'; font-size: .74rem; padding: 10px 12px; line-height: 1.5; }
+    .ficha.f1 { left: -40px; bottom: 56px; }
+    .ficha.f1 b { color: var(--naranja); }
+    .ficha.f2 { right: 20px; top: 20px; background: var(--naranja); color: #fff; border-color: var(--naranja); font-weight: 700; letter-spacing: .05em; }
+    .mira { position: absolute; z-index: 2; left: 52%; top: 40%; width: 74px; height: 74px; border: 1.5px solid #fff; border-radius: 50%; animation: busca 6s ease-in-out infinite; }
+    .mira::before, .mira::after { content: ""; position: absolute; background: #fff; }
+    .mira::before { left: 50%; top: -12px; bottom: -12px; width: 1.5px; }
+    .mira::after { top: 50%; left: -12px; right: -12px; height: 1.5px; }
+    @keyframes busca { 33% { transform: translate(-60px, 40px); } 66% { transform: translate(40px, 70px); } }
 
-    .hero { position: relative; padding: 80px 0 90px; overflow: hidden;
-      background: radial-gradient(ellipse at 80% 20%, rgba(255, 138, 31, .16), transparent 55%),
-                  linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px) 0 0 / 40px 40px,
-                  linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px) 0 0 / 40px 40px; }
-    .hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; }
-    .hero h1 { font-size: clamp(3.2rem, 8vw, 6.2rem); font-weight: 800; margin: 18px 0 20px; }
-    .hero h1 span { color: var(--accent); }
-    .hero p { color: var(--muted); font-size: 1.15rem; max-width: 500px; margin-bottom: 32px; }
-    .hero-cta { display: flex; gap: 14px; flex-wrap: wrap; }
-    .stats { display: grid; grid-template-columns: repeat(3, auto); gap: 36px; margin-top: 44px; justify-content: start; }
-    .num { font-size: 2.6rem; font-weight: 800; color: var(--text); white-space: nowrap; }
-    .stats span { color: var(--muted); font-size: .88rem; }
-    .gauge { position: relative; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(from 225deg, var(--accent) 0 200deg, var(--panel-2) 200deg 270deg, transparent 270deg); display: grid; place-items: center; max-width: 420px; justify-self: center; width: 100%; }
-    .gauge::before { content: ""; position: absolute; inset: 22px; border-radius: 50%; background: var(--panel); border: 1px solid var(--line); }
-    .gauge img { position: absolute; inset: 22px; width: calc(100% - 44px); height: calc(100% - 44px); border-radius: 50%; object-fit: cover; }
-    .gauge { animation: glow 4s ease-in-out infinite; }
-    @keyframes glow { 0%,100% { filter: drop-shadow(0 0 0 rgba(255,138,31,0)); } 50% { filter: drop-shadow(0 0 28px rgba(255,138,31,.45)); } }
+    section { padding: 110px 0; border-bottom: 1px solid var(--linea); }
+    .cabeza { display: grid; grid-template-columns: 220px 1fr; gap: 30px; margin-bottom: 56px; }
+    .cabeza h2 { font-size: clamp(2.4rem, 5vw, 4.2rem); font-weight: 700; letter-spacing: -.05em; line-height: .95; }
+    .cabeza p { margin-top: 14px; color: var(--acero); max-width: 50ch; }
 
-    /* Fotos */
-    .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-top: 28px; }
-    .shot { position: relative; aspect-ratio: 4 / 3; overflow: hidden; margin: 0; }
-    .shot img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(.9); transition: transform .7s, filter .7s; }
-    .shot:hover img { transform: scale(1.06); filter: saturate(1.1); }
-    .shot figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 18px 14px; background: linear-gradient(to top, rgba(20,23,27,.9), transparent); font-family: 'Barlow Condensed'; font-weight: 700; text-transform: uppercase; font-size: 1.3rem; letter-spacing: .02em; }
-    .gauge .chip { position: absolute; bottom: 8%; left: 50%; transform: translateX(-50%); background: var(--accent); color: #14171b; font-weight: 700; padding: 6px 14px; border-radius: 4px; font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; white-space: nowrap; }
-    @keyframes spin { to { transform: rotate(360deg); } }
+    /* servicios como tabla técnica */
+    .tabla { border-top: 1.5px solid var(--negro); }
+    .fila { display: grid; grid-template-columns: 70px 1.1fr 1.4fr 170px 120px; gap: 20px; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--linea); position: relative; transition: background .25s, padding .25s; }
+    .fila:hover { background: var(--papel); padding-left: 14px; padding-right: 14px; }
+    .fila .n { font-family: 'JetBrains Mono'; color: var(--acero); font-size: .85rem; }
+    .fila h3 { font-size: 1.5rem; font-weight: 700; letter-spacing: -.03em; }
+    .fila p { color: #4a5056; font-size: .95rem; }
+    .fila .costo { font-family: 'JetBrains Mono'; font-weight: 500; font-size: .95rem; }
+    .fila .costo small { display: block; color: var(--acero); font-size: .7rem; text-transform: uppercase; }
+    .fila .mini { height: 70px; overflow: hidden; filter: grayscale(1); transition: filter .3s; }
+    .fila:hover .mini { filter: none; }
+    .fila.gratis .costo { color: var(--naranja); }
 
-    section { padding: 96px 0; }
-    .head { max-width: 640px; margin-bottom: 48px; }
-    .head h2 { font-size: clamp(2.4rem, 5vw, 3.6rem); font-weight: 800; margin: 14px 0 10px; }
-    .head p { color: var(--muted); }
+    /* proceso */
+    .proceso { display: grid; grid-template-columns: repeat(4, 1fr); position: relative; }
+    .proceso::before { content: ""; position: absolute; top: 15px; left: 0; right: 0; height: 1.5px; background: repeating-linear-gradient(90deg, var(--negro) 0 8px, transparent 8px 14px); }
+    .paso { padding-right: 26px; position: relative; }
+    .paso .bola { width: 32px; height: 32px; border-radius: 50%; background: var(--concreto); border: 1.5px solid var(--negro); display: grid; place-items: center; font-family: 'JetBrains Mono'; font-size: .78rem; font-weight: 700; position: relative; }
+    .paso:last-child .bola { background: var(--naranja); border-color: var(--naranja); color: #fff; }
+    .paso h3 { font-size: 1.5rem; font-weight: 700; letter-spacing: -.03em; margin: 22px 0 8px; }
+    .paso p { color: #4a5056; }
 
-    .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--line); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
-    .svc { background: var(--panel); padding: 32px 28px; transition: background .2s; }
-    .svc:hover { background: var(--panel-2); }
-    .svc { padding: 0 0 30px; overflow: hidden; }
-    .svc .pic { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; margin-bottom: 22px; filter: saturate(.9); transition: transform .7s, filter .7s; }
-    .svc:hover .pic { transform: scale(1.05); filter: saturate(1.1); }
-    .svc h3, .svc p, .svc .from { margin-left: 26px; margin-right: 26px; }
-    .svc h3 { font-size: 1.6rem; font-weight: 700; margin-bottom: 8px; }
-    .svc p { color: var(--muted); font-size: .95rem; }
-    .svc .from { display: inline-block; margin-top: 14px; color: var(--accent); font-weight: 600; font-size: .9rem; }
+    /* garantía */
+    .garantia { background: var(--negro); color: var(--concreto); border-bottom: 0; }
+    .garantia .caja { display: grid; grid-template-columns: 1fr 1.1fr; gap: 60px; align-items: center; }
+    .noventa { font-size: clamp(9rem, 22vw, 18rem); font-weight: 700; line-height: .8; letter-spacing: -.08em; color: transparent; -webkit-text-stroke: 2px var(--naranja); }
+    .noventa small { display: block; font-family: 'JetBrains Mono'; font-size: .9rem; letter-spacing: .06em; color: var(--concreto); -webkit-text-stroke: 0; margin-top: 18px; font-weight: 400; }
+    .garantia h2 { font-size: clamp(2.2rem, 4.4vw, 3.6rem); font-weight: 700; letter-spacing: -.05em; line-height: .95; margin-bottom: 18px; }
+    .garantia ul { list-style: none; border-top: 1px solid rgba(231, 229, 224, .2); margin-bottom: 30px; }
+    .garantia li { padding: 14px 0; border-bottom: 1px solid rgba(231, 229, 224, .2); font-family: 'JetBrains Mono'; font-size: .9rem; display: flex; gap: 14px; }
+    .garantia li::before { content: "[OK]"; color: #3fdc7b; }
+    .recibos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 70px; }
+    .recibo { background: var(--papel); color: var(--negro); padding: 22px 20px 26px; font-family: 'JetBrains Mono'; font-size: .82rem; -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%; padding-bottom: 34px; }
+    .recibo .r-top { display: flex; justify-content: space-between; color: var(--acero); border-bottom: 1px dashed #b9b7b1; padding-bottom: 10px; margin-bottom: 12px; }
+    .recibo p { font-family: 'Space Grotesk'; font-size: 1.08rem; line-height: 1.4; margin-bottom: 12px; }
+    .recibo span { color: var(--naranja); }
 
-    .process { background: var(--panel); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; counter-reset: s; }
-    .step { position: relative; padding-top: 18px; border-top: 2px solid var(--line); }
-    .step::before { counter-increment: s; content: "0" counter(s); font-family: 'Barlow Condensed'; font-weight: 800; font-size: 3rem; color: var(--accent); display: block; line-height: 1; margin-bottom: 10px; }
-    .step h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 6px; }
-    .step p { color: var(--muted); font-size: .95rem; }
+    /* contacto como orden de servicio */
+    .contacto .caja { display: grid; grid-template-columns: 1fr 1.15fr; gap: 50px; }
+    .datos { list-style: none; border-top: 1.5px solid var(--negro); margin: 26px 0 28px; }
+    .datos li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--linea); }
+    .datos li span:first-child { font-family: 'JetBrains Mono'; font-size: .78rem; text-transform: uppercase; color: var(--acero); padding-top: 3px; }
+    .orden { background: var(--papel); border: 1.5px solid var(--negro); padding: 30px; box-shadow: 10px 10px 0 var(--negro); }
+    .orden-top { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1.5px solid var(--negro); padding-bottom: 14px; margin-bottom: 18px; }
+    .orden-top h3 { font-size: 1.6rem; font-weight: 700; letter-spacing: -.03em; }
+    form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    label { display: grid; gap: 6px; font-family: 'JetBrains Mono'; font-size: .7rem; text-transform: uppercase; color: var(--acero); }
+    label.ancho { grid-column: 1 / -1; }
+    input, select, textarea { width: 100%; font: 500 1rem 'Space Grotesk'; color: var(--negro); background: transparent; border: 0; border-bottom: 1.5px solid var(--negro); padding: 8px 0; outline: none; border-radius: 0; }
+    input:focus, select:focus, textarea:focus { border-color: var(--naranja); }
+    form button { grid-column: 1 / -1; justify-content: center; cursor: pointer; font-family: 'Space Grotesk'; margin-top: 8px; }
+    #formMsg { grid-column: 1 / -1; display: none; font-family: 'JetBrains Mono'; font-size: .85rem; color: var(--naranja); }
 
-    .trust { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: stretch; }
-    .guarantee { background: linear-gradient(135deg, var(--accent), #ffb15e); color: #14171b; border-radius: 12px; padding: 40px; }
-    .guarantee h3 { font-size: 2.6rem; font-weight: 800; margin-bottom: 12px; }
-    .guarantee p { font-weight: 500; margin-bottom: 18px; }
-    .guarantee ul { list-style: none; display: grid; gap: 8px; font-weight: 600; }
-    .guarantee li::before { content: "✔"; margin-right: 10px; }
-    .reviews { display: grid; gap: 16px; }
-    .review { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 24px; }
-    .review .stars { color: var(--stripe); margin-bottom: 6px; letter-spacing: .1em; }
-    .review p { margin-bottom: 8px; }
-    .review span { color: var(--muted); font-size: .88rem; }
+    footer { background: var(--concreto); padding: 60px 0 36px; overflow: hidden; }
+    .gigante { font-size: clamp(4rem, 15vw, 14rem); font-weight: 700; letter-spacing: -.07em; line-height: .8; }
+    .gigante span { color: var(--naranja); }
+    .pie { display: flex; justify-content: space-between; gap: 16px; margin-top: 26px; font-family: 'JetBrains Mono'; font-size: .74rem; color: var(--acero); text-transform: uppercase; flex-wrap: wrap; }
 
-    .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-    .box { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 32px; }
-    .box h3 { font-size: 1.8rem; font-weight: 700; margin-bottom: 18px; }
-    .rows { list-style: none; display: grid; gap: 4px; }
-    .rows li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
-    .rows li span:first-child { color: var(--muted); }
-    form { display: grid; gap: 12px; }
-    form input, form select, form textarea { width: 100%; padding: 13px 14px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; color: var(--text); font: inherit; }
-    form input:focus, form select:focus, form textarea:focus { outline: none; border-color: var(--accent); }
-    form .btn { justify-content: center; border: none; cursor: pointer; }
-    .form-msg { display: none; color: #4ade80; font-weight: 600; text-align: center; }
+    .wa { position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 60; width: 58px; height: 58px; background: var(--naranja); display: grid; place-items: center; box-shadow: 5px 5px 0 var(--negro); }
+    .wa svg { width: 26px; height: 26px; }
 
-    footer { border-top: 1px solid var(--line); padding: 36px 0; color: var(--muted); font-size: .9rem; text-align: center; }
-    footer .logo { justify-content: center; margin-bottom: 6px; color: var(--text); }
-
-    .wa { position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 60; background: #25d366; color: #fff; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; font-size: 1.6rem; box-shadow: 0 10px 24px rgba(0,0,0,.4); }
-
-    .btn:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid var(--stripe); outline-offset: 3px; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--naranja); outline-offset: 3px; }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
 
     @media (max-width: 960px) {
-      .menu-toggle { display: block; }
-      .nav-links { position: absolute; top: 70px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--bg); padding: 8px 16px 18px; border-bottom: 1px solid var(--line); display: none; }
-      .nav-links.open { display: flex; }
-      .nav-links a { display: block; padding: 12px 0; }
-      .nav-inner > .btn { display: none; }
-      .hero-grid, .trust, .contact { grid-template-columns: 1fr; }
-      .gauge { max-width: 320px; }
-      .services { grid-template-columns: repeat(2, 1fr); }
-      .steps { grid-template-columns: repeat(2, 1fr); }
+      .portada .caja, .garantia .caja, .contacto .caja { grid-template-columns: 1fr; }
+      .p-texto { padding: 50px 0 20px; background: none; }
+      .p-foto { min-height: 360px; margin: 10px 0 40px; }
+      .ficha.f1 { left: 10px; bottom: 12px; }
+      .cabeza { grid-template-columns: 1fr; gap: 8px; }
+      .fila { grid-template-columns: 50px 1fr 110px; }
+      .fila p, .fila .mini { display: none; }
+      .proceso { grid-template-columns: 1fr 1fr; gap: 40px 0; }
+      .proceso::before { display: none; }
+      .recibos { grid-template-columns: 1fr; }
     }
     @media (max-width: 720px) {
-      section { padding: 68px 0; }
-      .services, .steps, .shots { grid-template-columns: 1fr; }
-      .stats { gap: 22px; }
-      .num { font-size: 2.1rem; }
-      .guarantee, .box { padding: 26px 22px; }
+      .estado span:last-child { display: none; }
+      .menu-toggle { display: block; }
+      .nav-links { position: absolute; top: 66px; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--concreto); padding: 8px 20px 18px; border-bottom: 1px solid var(--linea); display: none; }
+      .nav-links.open { display: flex; }
+      .nav-links a { display: block; padding: 12px 0; }
+      .nav-in > .btn { display: none; }
+      section { padding: 76px 0; }
+      .cifras b { font-size: 1.4rem; }
+      .fila h3 { font-size: 1.2rem; }
+      form { grid-template-columns: 1fr; }
+      .orden { padding: 22px; box-shadow: 6px 6px 0 var(--negro); }
     }
   </style>
 </head>
 <body>
 
+  <div class="estado"><div class="caja"><span><i></i>Abierto · Lun a vie 8:30 – 18:30 · Sáb 8:30 – 14:00</span><span>Diagnóstico sin costo con tu servicio</span></div></div>
+
   <nav>
-    <div class="container nav-inner">
-      <a href="#" class="logo">⚙️ Taller <span>Torque</span></a>
+    <div class="caja nav-in">
+      <a href="#" class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#121212" stroke-width="3"/><circle cx="16" cy="16" r="4.5" fill="#ff4d00"/><path d="M16 3v6M16 23v6M3 16h6M23 16h6" stroke="#121212" stroke-width="3"/></svg>Taller Torque</a>
       <ul class="nav-links" id="navLinks">
         <li><a href="#servicios">Servicios</a></li>
         <li><a href="#proceso">Cómo trabajamos</a></li>
         <li><a href="#garantia">Garantía</a></li>
         <li><a href="#contacto">Contacto</a></li>
       </ul>
-      <a href="#contacto" class="btn btn-accent">Cotizar</a>
-      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+      <a href="#contacto" class="btn btn-naranja">Cotizar</a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false">Menú</button>
     </div>
   </nav>
 
-  <header class="hero">
-    <div class="container hero-grid">
-      <div>
-        <span class="label">Taller mecánico automotriz</span>
-        <h1>Tu auto en <span>buenas manos</span></h1>
+  <header class="portada">
+    <div class="caja">
+      <div class="p-texto">
+        <div class="eti"><b>//</b> Taller mecánico automotriz · Todas las marcas</div>
+        <h1>Tu auto, <span class="gris">en</span> buenas manos<span class="punto">.</span></h1>
         <p>Diagnóstico por computadora, afinación, frenos y suspensión. Te explicamos qué tiene tu auto y cuánto cuesta antes de tocarlo.</p>
-        <div class="hero-cta">
-          <a href="#contacto" class="btn btn-accent">Agendar servicio</a>
-          <a href="#servicios" class="btn btn-line">Ver servicios</a>
-        </div>
-        <div class="stats">
-          <div><div class="num">15+</div><span>Años de experiencia</span></div>
-          <div><div class="num">3,000+</div><span>Autos reparados</span></div>
-          <div><div class="num">90 días</div><span>De garantía</span></div>
+        <div class="acciones"><a href="#contacto" class="btn btn-naranja">Agendar servicio</a><a href="#servicios" class="btn btn-linea">Ver servicios</a></div>
+        <div class="cifras">
+          <div><b>15+</b><span>años de experiencia</span></div>
+          <div><b>3,000+</b><span>autos reparados</span></div>
+          <div><b>90 días</b><span>de garantía</span></div>
         </div>
       </div>
-      <div class="gauge">
-        <img src="img/taller-hero.jpg" alt="Mecánico trabajando bajo un auto en el taller">
-        <span class="chip">Diagnóstico gratis</span>
+      <div class="p-foto">
+        <span class="esquina a"></span><span class="esquina b"></span><span class="esquina c"></span><span class="esquina d"></span>
+        <div class="marco"><img src="img/taller-hero.jpg" alt="Mecánico trabajando bajo un auto en el taller"></div>
+        <div class="mira" aria-hidden="true"></div>
+        <div class="ficha f2">DIAGNÓSTICO GRATIS</div>
+        <div class="ficha f1">FIG. 01 — Revisión general<br>Tiempo estimado: <b>30 min</b></div>
       </div>
     </div>
   </header>
-  <div class="hazard" aria-hidden="true"></div>
 
   <section id="servicios">
-    <div class="container">
-      <div class="head">
-        <span class="label">Servicios</span>
-        <h2>Todo lo que tu auto necesita</h2>
-        <p>Trabajamos con todas las marcas, nacionales e importadas.</p>
+    <div class="caja">
+      <div class="cabeza">
+        <div class="eti">01 / Servicios</div>
+        <div><h2>Todo lo que tu auto necesita<span style="color: var(--naranja)">.</span></h2><p>Trabajamos con todas las marcas, nacionales e importadas. Precios de mano de obra con refacción incluida.</p></div>
       </div>
-      <div class="services">
-        <div class="svc"><img class="pic" src="img/taller-afinacion.jpg" alt="Afinación de motor" loading="lazy"><h3>Afinación</h3><p>Bujías, filtros, limpieza de inyectores y revisión general.</p><span class="from">Desde $1,200</span></div>
-        <div class="svc"><img class="pic" src="img/taller-frenos.jpg" alt="Cambio de frenos" loading="lazy"><h3>Frenos</h3><p>Balatas, discos, tambores y líquido de frenos.</p><span class="from">Desde $850</span></div>
-        <div class="svc"><img class="pic" src="img/taller-suspension.jpg" alt="Suspensión" loading="lazy"><h3>Suspensión</h3><p>Amortiguadores, rótulas, terminales y alineación.</p><span class="from">Desde $900</span></div>
-        <div class="svc"><img class="pic" src="img/taller-diagnostico.jpg" alt="Diagnóstico por computadora" loading="lazy"><h3>Diagnóstico</h3><p>Escaneo por computadora para encontrar la falla exacta.</p><span class="from">Gratis con tu servicio</span></div>
-        <div class="svc"><img class="pic" src="img/taller-aceite.jpg" alt="Cambio de aceite" loading="lazy"><h3>Cambio de aceite</h3><p>Aceite y filtro de la calidad que tu motor requiere.</p><span class="from">Desde $650</span></div>
-        <div class="svc"><img class="pic" src="img/taller-ac.jpg" alt="Aire acondicionado" loading="lazy"><h3>Aire acondicionado</h3><p>Carga de gas, revisión de fugas y compresor.</p><span class="from">Desde $750</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="proceso" class="process">
-    <div class="container">
-      <div class="head">
-        <span class="label">Cómo trabajamos</span>
-        <h2>Sin sorpresas en la cuenta</h2>
-      </div>
-      <div class="steps">
-        <div class="step"><h3>Revisamos</h3><p>Hacemos el diagnóstico de tu auto sin compromiso.</p></div>
-        <div class="step"><h3>Te explicamos</h3><p>Te mostramos la falla y te damos el presupuesto por escrito.</p></div>
-        <div class="step"><h3>Reparamos</h3><p>Solo hacemos lo que autorizas, con refacciones de calidad.</p></div>
-        <div class="step"><h3>Entregamos</h3><p>Te devolvemos las piezas cambiadas y tu garantía.</p></div>
+      <div class="tabla">
+        <div class="fila"><span class="n">S-01</span><h3>Afinación</h3><p>Bujías, filtros, limpieza de inyectores y revisión general.</p><div class="mini"><img src="img/taller-afinacion.jpg" alt="" loading="lazy"></div><span class="costo"><small>Desde</small>$1,200</span></div>
+        <div class="fila"><span class="n">S-02</span><h3>Frenos</h3><p>Balatas, discos, tambores y líquido de frenos.</p><div class="mini"><img src="img/taller-frenos.jpg" alt="" loading="lazy"></div><span class="costo"><small>Desde</small>$850</span></div>
+        <div class="fila"><span class="n">S-03</span><h3>Suspensión</h3><p>Amortiguadores, rótulas, terminales y alineación.</p><div class="mini"><img src="img/taller-suspension.jpg" alt="" loading="lazy"></div><span class="costo"><small>Desde</small>$900</span></div>
+        <div class="fila gratis"><span class="n">S-04</span><h3>Diagnóstico</h3><p>Escaneo por computadora para encontrar la falla exacta.</p><div class="mini"><img src="img/taller-diagnostico.jpg" alt="" loading="lazy"></div><span class="costo"><small>Con tu servicio</small>Gratis</span></div>
+        <div class="fila"><span class="n">S-05</span><h3>Cambio de aceite</h3><p>Aceite y filtro de la calidad que tu motor requiere.</p><div class="mini"><img src="img/taller-aceite.jpg" alt="" loading="lazy"></div><span class="costo"><small>Desde</small>$650</span></div>
+        <div class="fila"><span class="n">S-06</span><h3>Aire acondicionado</h3><p>Carga de gas, revisión de fugas y compresor.</p><div class="mini"><img src="img/taller-ac.jpg" alt="" loading="lazy"></div><span class="costo"><small>Desde</small>$750</span></div>
       </div>
     </div>
   </section>
 
-  <section id="garantia">
-    <div class="container trust">
-      <div class="guarantee">
-        <h3>Garantía de 90 días</h3>
-        <p>Si algo de lo que reparamos falla, lo revisamos sin costo.</p>
+  <section id="proceso">
+    <div class="caja">
+      <div class="cabeza">
+        <div class="eti">02 / Cómo trabajamos</div>
+        <div><h2>Sin sorpresas en la cuenta<span style="color: var(--naranja)">.</span></h2></div>
+      </div>
+      <div class="proceso">
+        <div class="paso"><div class="bola">1</div><h3>Revisamos</h3><p>Hacemos el diagnóstico de tu auto sin compromiso.</p></div>
+        <div class="paso"><div class="bola">2</div><h3>Te explicamos</h3><p>Te mostramos la falla y te damos el presupuesto por escrito.</p></div>
+        <div class="paso"><div class="bola">3</div><h3>Reparamos</h3><p>Solo hacemos lo que autorizas, con refacciones de calidad.</p></div>
+        <div class="paso"><div class="bola">4</div><h3>Entregamos</h3><p>Te devolvemos las piezas cambiadas y tu garantía.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="garantia" class="garantia">
+    <div class="caja">
+      <div class="noventa">90<small>DÍAS DE GARANTÍA EN CADA REPARACIÓN</small></div>
+      <div>
+        <div class="eti" style="color: #9aa1a7;">03 / Garantía</div>
+        <h2 style="margin-top: 14px;">Si algo de lo que reparamos falla, lo revisamos sin costo.</h2>
         <ul>
           <li>Presupuesto por escrito</li>
           <li>Refacciones nuevas y de marca</li>
           <li>Te entregamos las piezas cambiadas</li>
           <li>Mecánicos certificados</li>
         </ul>
+        <a href="#contacto" class="btn btn-naranja">Agendar servicio</a>
       </div>
-      <div class="reviews">
-        <div class="review"><div class="stars">★★★★★</div><p>“Me explicaron todo antes de cobrar. Honestos y rápidos.”</p><span>Cliente · Afinación</span></div>
-        <div class="review"><div class="stars">★★★★★</div><p>“Otro taller me quería cambiar todo; aquí solo era un sensor.”</p><span>Cliente · Diagnóstico</span></div>
-        <div class="review"><div class="stars">★★★★★</div><p>“Llevo años trayendo mis camionetas de trabajo. Cero problemas.”</p><span>Cliente · Flotilla</span></div>
-      </div>
+    </div>
+    <div class="caja recibos">
+      <div class="recibo"><div class="r-top"><span>ORDEN #2381</span><span>AFINACIÓN</span></div><p>“Me explicaron todo antes de cobrar. Honestos y rápidos.”</p><span>★★★★★</span> Cliente verificado</div>
+      <div class="recibo"><div class="r-top"><span>ORDEN #2417</span><span>DIAGNÓSTICO</span></div><p>“Otro taller me quería cambiar todo; aquí solo era un sensor.”</p><span>★★★★★</span> Cliente verificado</div>
+      <div class="recibo"><div class="r-top"><span>ORDEN #2455</span><span>FLOTILLA</span></div><p>“Llevo años trayendo mis camionetas de trabajo. Cero problemas.”</p><span>★★★★★</span> Cliente verificado</div>
     </div>
   </section>
 
-  <section id="contacto" style="padding-top: 0;">
-    <div class="container contact">
-      <div class="box">
-        <h3>Visítanos</h3>
-        <ul class="rows">
+  <section id="contacto" class="contacto">
+    <div class="caja">
+      <div>
+        <div class="eti">04 / Contacto</div>
+        <h2 style="font-size: clamp(2.4rem, 5vw, 4.2rem); font-weight: 700; letter-spacing: -.05em; line-height: .95; margin-top: 14px;">Visítanos<span style="color: var(--naranja)">.</span></h2>
+        <ul class="datos">
           <li><span>Dirección</span><span>Av. Industrial #890, Col. Centro</span></li>
-          <li><span>Lunes a viernes</span><span>8:30 – 18:30</span></li>
+          <li><span>Lun – vie</span><span>8:30 – 18:30</span></li>
           <li><span>Sábado</span><span>8:30 – 14:00</span></li>
           <li><span>Teléfono</span><span>(000) 000 0000</span></li>
           <li><span>WhatsApp</span><span>(000) 000 0000</span></li>
         </ul>
-        <a href="#contacto" data-wa="Hola, quiero información sobre un servicio para mi auto." class="btn btn-accent" style="margin-top: 22px;">📲 Escribir por WhatsApp</a>
+        <a href="#contacto" class="btn btn-linea" data-wa="Hola, quiero información sobre un servicio para mi auto.">Escribir por WhatsApp</a>
       </div>
-      <div class="box">
-        <h3>Cotiza tu servicio</h3>
+      <div class="orden">
+        <div class="orden-top"><h3>Orden de servicio</h3><span class="eti">N.º 0001</span></div>
         <form id="quoteForm">
-          <input type="text" name="nombre" placeholder="Tu nombre" required>
-          <input type="tel" name="telefono" placeholder="Teléfono o WhatsApp" required>
-          <input type="text" name="auto" placeholder="Marca, modelo y año del auto">
-          <select name="servicio" required>
-            <option value="" disabled selected>Servicio que necesitas</option>
-            <option>Afinación</option><option>Frenos</option><option>Suspensión</option>
-            <option>Diagnóstico</option><option>Cambio de aceite</option><option>Aire acondicionado</option><option>Otro</option>
-          </select>
-          <textarea name="detalle" rows="3" placeholder="¿Qué síntoma tiene tu auto?"></textarea>
-          <button type="submit" class="btn btn-accent">📲 Enviar por WhatsApp</button>
-          <p class="form-msg" id="formMsg">¡Listo! Termina de enviar tu mensaje en WhatsApp.</p>
+          <label>Tu nombre<input type="text" name="nombre" required></label>
+          <label>Teléfono o WhatsApp<input type="tel" name="telefono" required></label>
+          <label>Auto (marca, modelo y año)<input type="text" name="auto"></label>
+          <label>Servicio<select name="servicio" required><option value="" disabled selected>Elige uno</option><option>Afinación</option><option>Frenos</option><option>Suspensión</option><option>Diagnóstico</option><option>Cambio de aceite</option><option>Aire acondicionado</option><option>Otro</option></select></label>
+          <label class="ancho">¿Qué síntoma tiene tu auto?<textarea name="detalle" rows="2"></textarea></label>
+          <button type="submit" class="btn btn-naranja">Enviar por WhatsApp</button>
+          <p id="formMsg">Listo. Termina de enviar tu mensaje en WhatsApp.</p>
         </form>
       </div>
     </div>
   </section>
 
   <footer>
-    <div class="container">
-      <a href="#" class="logo">⚙️ Taller <span>Torque</span></a>
-      <p>Mecánica automotriz general</p>
-      <p style="margin-top: 10px; opacity: .7;">Sitio de muestra · Datos ficticios</p>
+    <div class="caja">
+      <div class="gigante">Torque<span>.</span></div>
+      <div class="pie"><span>Mecánica automotriz general</span><span>Sitio de muestra · Datos ficticios</span></div>
     </div>
   </footer>
 
-  <a href="#contacto" data-wa="Hola, quiero información sobre un servicio para mi auto." class="wa" aria-label="Escribir por WhatsApp">💬</a>
+  <a href="#contacto" class="wa" data-wa="Hola, quiero información sobre un servicio para mi auto." aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></a>
 
   <script>
     const toggle = document.getElementById('menuToggle');
     const links = document.getElementById('navLinks');
-    toggle.addEventListener('click', () => links.classList.toggle('open'));
-    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+    toggle.addEventListener('click', () => toggle.setAttribute('aria-expanded', links.classList.toggle('open')));
+    links.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => links.classList.remove('open')));
 
     // Número de WhatsApp del negocio: 52 + 10 dígitos, sin espacios. Vacío = modo muestra.
     const WHATSAPP = '';
-    const waUrl = text => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
-
+    const waUrl = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
     if (WHATSAPP) {
-      document.querySelectorAll('[data-wa]').forEach(a => {
-        a.href = waUrl(a.dataset.wa);
-        a.target = '_blank';
-        a.rel = 'noopener';
-      });
+      document.querySelectorAll('[data-wa]').forEach((a) => { a.href = waUrl(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener'; });
     }
-
-    document.getElementById('quoteForm').addEventListener('submit', e => {
+    document.getElementById('quoteForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const f = e.target.elements;
       const lines = [
         'Hola, quiero cotizar un servicio:',
-        `• Nombre: ${f.nombre.value}`,
-        `• Teléfono: ${f.telefono.value}`,
-        f.auto.value && `• Auto: ${f.auto.value}`,
-        `• Servicio: ${f.servicio.value}`,
-        f.detalle.value && `• Detalle: ${f.detalle.value}`,
+        `- Nombre: ${f.nombre.value}`,
+        `- Teléfono: ${f.telefono.value}`,
+        f.auto.value && `- Auto: ${f.auto.value}`,
+        `- Servicio: ${f.servicio.value}`,
+        f.detalle.value && `- Detalle: ${f.detalle.value}`,
       ].filter(Boolean);
       if (WHATSAPP) window.open(waUrl(lines.join('\n')), '_blank', 'noopener');
       document.getElementById('formMsg').style.display = 'block';
