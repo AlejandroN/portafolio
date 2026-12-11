@@ -154,13 +154,14 @@ const ANCHO_WEB = 390; // cada página web se muestra como en un celular
 
 // K-BAR y Aprender jugando son clientes reales; las demás son muestras hechas por Alewox
 const PROYECTOS = [
-  { nombre: 'K-BAR', giro: 'Eventos', real: true, url: 'https://alejandron.github.io/kbar-landing/', img: 'kbar.jpg' },
-  { nombre: 'Aprender jugando', giro: 'Educación', real: true, url: '../aprender-jugando/', img: 'aprender.jpg' },
-  { nombre: 'Brasa Burger', giro: 'Restaurante', url: '../muestra-hamburguesa/', img: 'brasa.jpg' },
-  { nombre: 'Duna Runner', giro: 'Tienda 3D', url: '../muestra-tenis/', img: 'duna.jpg' },
-  { nombre: 'Taquería La Brasa', giro: 'Restaurante', url: '../taqueria/', img: 'taqueria.jpg' },
-  { nombre: 'Bella Luna', giro: 'Estética', url: '../estetica/', img: 'estetica.jpg' },
-  { nombre: 'Taller Torque', giro: 'Automotriz', url: '../taller/', img: 'taller.jpg' },
+  { nombre: 'Duna Norte', giro: 'Arquitectura', url: 'https://alewox.com/ejemplos/arquitectura/', img: 'arquitectura.jpg' },
+  { nombre: 'K-BAR', giro: 'Eventos', real: true, url: 'https://alejandron.github.io/kbar-landing/', img: 'kbar.jpg?v=2' },
+  { nombre: 'Aprender jugando', giro: 'Educación', real: true, url: '../aprender-jugando/', img: 'aprender.jpg?v=2' },
+  { nombre: 'Brasa Burger', giro: 'Restaurante', url: '../muestra-hamburguesa/', img: 'brasa.jpg?v=2' },
+  { nombre: 'Duna Runner', giro: 'Tienda 3D', url: '../muestra-tenis/', img: 'duna.jpg?v=2' },
+  { nombre: 'Taquería La Brasa', giro: 'Restaurante', url: '../taqueria/', img: 'taqueria.jpg?v=2' },
+  { nombre: 'Bella Luna', giro: 'Estética', url: '../estetica/', img: 'estetica.jpg?v=2' },
+  { nombre: 'Taller Torque', giro: 'Automotriz', url: '../taller/', img: 'taller.jpg?v=2' },
 ];
 const PLANES = [
   ['Básico', 'Lo que necesitas para salir a flote en internet', 55],
@@ -171,7 +172,7 @@ const PLANES = [
 
 // una página de proyecto: la página web real dentro de la hoja
 const web = (p, i, lado, num) => `<div class="cara ${lado} papel web">
-  <div class="cabeza"><span class="mano">0${i + 1} · ${esc(p.nombre)}</span><small>${esc(p.giro)} <span class="sello${p.real ? '' : ' muestra'}">${p.real ? 'Cliente real' : 'Muestra'}</span></small></div>
+  <div class="cabeza"><span class="mano">${String(i + 1).padStart(2, '0')} · ${esc(p.nombre)}</span><small>${esc(p.giro)} <span class="sello${p.real ? '' : ' muestra'}">${p.real ? 'Cliente real' : 'Muestra'}</span></small></div>
   <div class="pantalla" data-url="${p.url}" style="background-image:url(img/${p.img})"><button type="button" class="usar"><span>Toca para usar la página</span></button></div>
   <div class="abajo"><span>${num}</span><a href="${p.url}" target="_blank" rel="noopener">Abrir en grande ↗</a></div></div>`;
 const portada = `<div class="cara frente pasta"><div class="liga"></div>
@@ -182,9 +183,9 @@ const intro = `<div class="cara vuelta papel"><div class="mano grande" style="fo
   <p class="mano texto-mano">En cada hoja de este cuaderno hay una página web de verdad: tócala y úsala.</p>
   <p class="mano texto-mano" style="color:var(--rojo)">Voltea la hoja.</p></div>`;
 const indice = `<div class="cara frente papel"><h2>Índice</h2><div class="giro">Lo que hay en este cuaderno</div>
-  <ul class="indice">${PROYECTOS.map((p, i) => `<li><span>0${i + 1}</span><button type="button" data-ir="${i + 3}">${esc(p.nombre)}</button><i></i></li>`).join('')}
-  <li><span>07</span><button type="button" data-ir="9">¿Y tu negocio?</button><i></i></li></ul><span class="num">1</span></div>`;
-const cierre = `<div class="cara vuelta papel"><div class="mano grande">07</div><h2 style="margin-top:.35em">¿Y tu negocio?</h2>
+  <ul class="indice">${PROYECTOS.map((p, i) => `<li><span>${String(i + 1).padStart(2, '0')}</span><button type="button" data-ir="${i + 3}">${esc(p.nombre)}</button><i></i></li>`).join('')}
+  <li><span>${String(PROYECTOS.length + 1).padStart(2, '0')}</span><button type="button" data-ir="${PROYECTOS.length + 3}">¿Y tu negocio?</button><i></i></li></ul><span class="num">1</span></div>`;
+const cierre = `<div class="cara vuelta papel"><div class="mano grande">${String(PROYECTOS.length + 1).padStart(2, '0')}</div><h2 style="margin-top:.35em">¿Y tu negocio?</h2>
   <div class="giro">La siguiente hoja puede ser la tuya</div>
   <p class="mano texto-mano" style="color:var(--rojo);font-size:2.2em;margin-top:1em">Tu página, lista desde 24 horas.</p>
   <p class="mano texto-mano">Antes de pagar puedes ver tu muestra gratis en alewox.com.</p><span class="num">8</span></div>`;
@@ -198,10 +199,10 @@ const P = PROYECTOS;
 const HOJAS = [
   portada + intro,
   indice + web(P[0], 0, 'vuelta', 2),
-  web(P[1], 1, 'frente', 3) + web(P[2], 2, 'vuelta', 4),
-  web(P[3], 3, 'frente', 5) + web(P[4], 4, 'vuelta', 6),
-  web(P[5], 5, 'frente', 7) + cierre,
 ];
+// una hoja por cada dos proyectos; la última vuelta es "¿Y tu negocio?"
+for (let i = 1; i < P.length; i += 2) HOJAS.push(web(P[i], i, 'frente', i + 2) + (P[i + 1] ? web(P[i + 1], i + 1, 'vuelta', i + 3) : cierre));
+if (P.length % 2) HOJAS.push(cierre.replace('cara vuelta', 'cara frente'));
 const N = HOJAS.length;
 // páginas en orden de lectura: portada, y luego izquierda/derecha de cada doble página
 const PAGINAS = ['Portada', 'Hola', 'Índice', ...P.map((p) => p.nombre), '¿Y tu negocio?', 'Los planes'];
