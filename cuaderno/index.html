@@ -125,6 +125,9 @@ a { color: inherit; }
 @media (max-width: 720px) {
   .controles span { min-width: 120px; font-size: 13px; }
   .libro { top: 47%; }
+  /* celular: sin desenfoques que se recalculan al voltear (es lo que más traba) */
+  .sombra { filter: none; background: rgba(0, 0, 0, .35); border-radius: 12px; transform: translate(8px, 12px) translateZ(-2px); }
+  .controles { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(20, 17, 15, .9); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-snap-type: y mandatory; } }
 </style>
@@ -237,6 +240,10 @@ function cargar(pa) {
   pa.prepend(f);
   ajustar(pa);
 }
+function descargar(pa) {
+  const f = pa.querySelector('iframe');
+  if (f) { f.remove(); pa.classList.remove('activa'); }
+}
 pantallas.forEach((pa) => pa.querySelector('.usar').addEventListener('click', () => {
   pantallas.forEach((o) => o.classList.remove('activa'));
   cargar(pa); pa.classList.add('activa');
@@ -269,7 +276,10 @@ function dibujar() {
   }
   libro.style.setProperty('--corre', `${corre}px`);
   sombra.style.left = celular.matches ? '0%' : `${50 - 50 * suave(Math.min(p, 1))}%`;
+  const k0 = Math.floor(p);
   hojas.forEach((h, i) => {
+    // celular: las hojas que no se alcanzan a ver ni se dibujan
+    h.style.visibility = celular.matches && (i < k0 - 1 || i > k0 + 1) ? 'hidden' : '';
     const t = suave(Math.min(Math.max(p - i, 0), 1));
     h.style.transform = `rotateY(${-180 * t}deg)`;
     h.style.zIndex = t < .5 ? 100 - i : 100 + i;
@@ -279,8 +289,13 @@ function dibujar() {
   const d = Math.round(p);
   if (d !== ultimo) {
     ultimo = d;
-    // se cargan las páginas web de la doble página actual y de las vecinas
-    hojas.forEach((h, i) => { if (i >= d - 2 && i <= d) h.querySelectorAll('.pantalla').forEach(cargar); });
+    if (celular.matches) {
+      // celular: las páginas web solo se cargan al tocarlas (se ve su foto mientras), y las que quedan lejos se cierran para no gastar memoria
+      hojas.forEach((h, i) => { if (i < d - 1 || i > d + 1) h.querySelectorAll('.pantalla').forEach(descargar); });
+    } else {
+      // se cargan las páginas web de la doble página actual y de las vecinas
+      hojas.forEach((h, i) => { if (i >= d - 2 && i <= d) h.querySelectorAll('.pantalla').forEach(cargar); });
+    }
   }
   donde.textContent = celular.matches ? PAGINAS[pagina] : (pagina === 0 ? 'Portada' : `${PAGINAS[pagina - 1]} · ${PAGINAS[pagina]}`);
   atras.disabled = q < .5; adelante.disabled = q > total - .5;
